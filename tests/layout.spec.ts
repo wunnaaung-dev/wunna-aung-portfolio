@@ -57,3 +57,12 @@ test.describe("reduced motion", () => {
     expect(await page.locator(".tape").evaluate((e) => +getComputedStyle(e).opacity)).toBe(1);
   });
 });
+
+for (const id of ["projects", "contact"]) {
+  test(`deep link /#${id} lands on the section`, async ({ page }) => {
+    await page.goto(`/#${id}`);
+    await page.waitForTimeout(1500);
+    const top = await page.evaluate((id) => document.getElementById(id)!.getBoundingClientRect().top, id);
+    expect(Math.abs(top)).toBeLessThan(140);
+  });
+}

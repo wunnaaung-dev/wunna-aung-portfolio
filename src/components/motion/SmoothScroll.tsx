@@ -9,7 +9,25 @@ export default function SmoothScroll() {
   useEffect(() => {
     // the page has rendered and hydrated: cancel the head-script failsafe
     (window as unknown as { __wReady?: boolean }).__wReady = true;
-    if (prefersReduced()) return;
+
+    // a deep link scrolled natively before the pinned scene added its spacer: land on it again
+    const fixHash = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const el = id && !id.startsWith("case-") ? document.getElementById(id) : null;
+      if (!el) return;
+      const y = Math.max(0, el.getBoundingClientRect().top + scrollY - 84);
+      const l = (window as unknown as { __lenis?: Lenis }).__lenis;
+      if (l) {
+        l.resize();
+        l.scrollTo(y, { immediate: true, force: true });
+      } else window.scrollTo(0, y);
+    };
+    const later = () => requestAnimationFrame(fixHash);
+    if (document.readyState !== "complete") addEventListener("load", later, { once: true });
+    if (prefersReduced()) {
+      fixHash();
+      return () => removeEventListener("load", later);
+    }
 
     const lenis = new Lenis({ anchors: { offset: -84 }, autoRaf: false });
     lenis.on("scroll", ScrollTrigger.update);
@@ -17,8 +35,13 @@ export default function SmoothScroll() {
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
     (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
+    ScrollTrigger.refresh();
+    fixHash();
 
+    const t = window.setTimeout(fixHash, 250);
     return () => {
+      removeEventListener("load", later);
+      clearTimeout(t);
       gsap.ticker.remove(tick);
       lenis.destroy();
     };
