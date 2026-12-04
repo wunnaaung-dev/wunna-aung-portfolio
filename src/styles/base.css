@@ -1,0 +1,195 @@
+/* ---------- base ---------- */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; min-width: 0 }
+  html {
+    overflow-x: clip;
+    scroll-padding-top: 84px;
+    background: var(--color-bg);
+  }
+  body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-paper);
+    font: 400 17px/1.7 var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  main { overflow-x: clip }
+  img { max-width: 100%; display: block }
+  a { color: var(--color-brass) }
+  :focus-visible { outline: 1px solid var(--color-brass); outline-offset: 4px }
+}
+
+/* film grain over everything */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .85 0 0 0 0 .74 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  background: var(--color-brass);
+  color: var(--color-deep);
+  padding: 10px 14px;
+  font: 500 13px var(--font-mono);
+}
+.skip:focus { top: 12px }
+
+.wrap {
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-left: max(5vw, 20px, env(safe-area-inset-left, 0px));
+  padding-right: max(5vw, 20px, env(safe-area-inset-right, 0px));
+}
+.lbl {
+  font: 500 11px/1.4 var(--font-mono);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-grey2);
+}
+
+/* ---------- shared keyframes ---------- */
+@keyframes up { from { opacity: 0; transform: translateY(18px) } }
+@keyframes fade { from { opacity: 0 } }
+@keyframes live { 0%, 100% { opacity: 1 } 50% { opacity: 0.35 } }
+@keyframes tick { 50% { opacity: 0.25 } }
+@keyframes blink { 50% { opacity: 0 } }
+@keyframes caret-off { to { visibility: hidden; width: 0; margin: 0 } }
+@keyframes thump { from { opacity: 0; transform: scale(1.9) rotate(-14deg) } }
+
+/* ---------- typewriter ---------- */
+.tw i { font-style: normal }
+.caret { display: none }
+.js .tw:not(.done) i:not(.on) { display: none }
+.js .tw .caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 1.05em;
+  margin-left: 0.12em;
+  vertical-align: -0.18em;
+  background: currentColor;
+  animation: blink 0.55s steps(1) infinite;
+}
+.js .tw.done .caret { animation: blink 0.55s steps(1) 3, caret-off 0.01s linear 1.65s forwards }
+.hero-instant .hero .tw .caret { display: none }
+
+/* ---------- nav ---------- */
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: color-mix(in srgb, var(--color-deep) 86%, transparent);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-in { display: flex; align-items: center; gap: 28px; height: 68px }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--color-paper); margin-right: auto }
+.mark {
+  width: 34px; height: 34px; display: grid; place-items: center;
+  border: 1px solid var(--color-brass); color: var(--color-brass);
+  font: 400 21px/1 var(--font-display); padding-top: 1px; position: relative;
+}
+.mark::after { content: ""; position: absolute; inset: 3px; border: 1px solid var(--line) }
+.brand b { font: 400 21px/1 var(--font-display); letter-spacing: 0.2em; text-transform: uppercase }
+.links { display: flex; align-items: center }
+.links a {
+  position: relative; padding: 10px 12px; text-decoration: none; color: var(--color-grey2);
+  font: 500 12px/1 var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; transition: color 0.4s;
+}
+.links a + a { border-left: 1px solid var(--hair) }
+.links a::after {
+  content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 1px;
+  background: var(--color-brass); transform: scaleX(0); transform-origin: left; transition: transform 0.6s var(--ease);
+}
+.links a:hover, .links a[aria-current="true"] { color: var(--color-paper) }
+.links a:hover::after, .links a[aria-current="true"]::after { transform: scaleX(1) }
+.links a[aria-current="true"]::before {
+  content: "On file"; position: absolute; left: 50%; top: -7px; transform: translateX(-50%);
+  font: 500 8px/1 var(--font-mono); letter-spacing: 0.24em; color: var(--color-ember); white-space: nowrap;
+  animation: onfile 0.45s var(--ease) both;
+}
+@keyframes onfile { from { opacity: 0; transform: translate(-50%, 4px) } to { opacity: 1; transform: translateX(-50%) } }
+.menu {
+  display: none; background: none; border: 1px solid var(--line); color: var(--color-paper);
+  font: 500 11px/1 var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase; padding: 0 14px; height: 40px; cursor: pointer;
+}
+
+.nav-clock {
+  display: none; align-items: center; gap: 8px; margin: 0 auto 0 6px; padding-left: 22px;
+  border-left: 1px solid var(--hair); color: var(--color-grey); white-space: nowrap;
+}
+.nav-clock i {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--color-ember);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-ember) 20%, transparent);
+  animation: live 2.4s ease-in-out infinite;
+}
+.nav-clock time { color: var(--color-paper); font-variant-numeric: tabular-nums; letter-spacing: 0.12em }
+.nav-tz { color: var(--color-grey) }
+time.ygn-time .c { animation: tick 2s steps(1) infinite }
+@media (min-width: 1320px) { .nav-clock { display: flex } .brand { margin-right: 0 } }
+
+@media (max-width: 1140px) {
+  .links {
+    display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch;
+    background: var(--color-deep); border-bottom: 1px solid var(--line); padding: 8px max(5vw, 20px) 16px;
+    max-height: calc(100svh - 70px); overflow-y: auto;
+  }
+  .links.open { display: flex }
+  .links a { padding: 15px 0; font-size: 13px; border-left: 0 !important; border-top: 1px solid var(--hair) }
+  .links a::after { left: 0; right: auto; width: 40px }
+  .links a[aria-current="true"]::before { left: auto; right: 4px; top: 50%; transform: translateY(-50%); animation: none }
+  .menu { display: block }
+  .nav-in { gap: 12px }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px }
+  .brand b { display: none }
+}
+
+/* ---------- section scaffolding ---------- */
+.sec { position: relative; padding-block: clamp(88px, 11vw, 150px) }
+.sec + .sec { border-top: 1px solid var(--hair) }
+.sec-head {
+  display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 20px 48px; align-items: end;
+  margin-bottom: clamp(56px, 7vw, 96px);
+}
+.sec-no { grid-column: 1 / -1; margin: 0; color: var(--color-brass) }
+.sec-head h2 {
+  position: relative; width: fit-content; max-width: 100%;
+  font: 400 clamp(52px, 6.8vw, 100px)/0.94 var(--font-display); letter-spacing: -0.005em;
+  text-transform: uppercase; margin: 0; text-wrap: balance;
+}
+.sec-head h2 em { font-weight: 400; font-style: normal; color: var(--color-brass) }
+.draw {
+  grid-column: 1 / -1; height: 1px; background: linear-gradient(90deg, var(--color-brass), var(--line) 60%, transparent);
+  transform-origin: left; transition: transform 1.8s var(--ease) 0.2s;
+}
+@media (max-width: 860px) { .sec-head { grid-template-columns: minmax(0, 1fr) } }
+
+/* ---------- reveal system (hidden states only exist under html.js) ---------- */
+.js .rv { opacity: 0; transform: translateY(28px); transition: opacity 1.3s var(--ease), transform 1.3s var(--ease) }
+.js .rv.in { opacity: 1; transform: none }
+.js .rv .draw { transform: scaleX(0) }
+.js .rv.in .draw { transform: scaleX(1) }
+.js .sec-head h2::after {
+  content: ""; position: absolute; inset: -0.04em -0.12em -0.08em; background: var(--void);
+  border-left: 2px solid var(--color-ember); transform-origin: right; transform: scaleX(1);
+  transition: transform 1s cubic-bezier(0.7, 0, 0.2, 1) 0.45s;
+}
+.js .sec-head.in h2::after { transform: scaleX(0) }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  *, *::before, *::after { transition: none !important }
+  .nav-clock i, time.ygn-time .c { animation: none }
+}

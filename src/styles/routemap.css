@@ -1,0 +1,106 @@
+/* ---------- paper street map: fixed route guide ---------- */
+.pmap { position: fixed; z-index: 45; left: 18px; top: 50%; transform: translateY(-50%); width: 150px; pointer-events: none }
+.pm-fold {
+  all: unset; box-sizing: border-box; pointer-events: auto; cursor: pointer; display: grid; justify-items: center; gap: 6px;
+  width: 60px; padding: 8px 6px 6px; background: color-mix(in srgb, var(--color-bg) 82%, transparent); border: 1px solid var(--line);
+  transform: rotate(-4deg); transition: transform 0.5s var(--ease), border-color 0.3s, opacity 0.3s;
+}
+.js .pm-fold { animation: fold-in 0.9s var(--ease) 3.4s both }
+.js.hero-instant .pm-fold { animation-delay: 0.3s }
+.pm-fold svg { width: 42px; height: auto; overflow: visible; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.5)); transition: transform 0.5s var(--ease) }
+.pm-fold:hover, .pm-fold:focus-visible { border-color: var(--color-brass); transform: rotate(0deg) translateX(4px) }
+.pm-fold:hover svg { transform: rotate(-6deg) scale(1.08) }
+.pm-fold:focus-visible { outline: 1px solid var(--color-brass); outline-offset: 3px }
+.pm-fold svg .pf-paper { fill: var(--color-paper) }
+.pm-fold svg .pf-fold { stroke: var(--ink); stroke-width: 0.5; opacity: 0.3 }
+.pm-fold svg .route { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 2 2.5; opacity: 0.55 }
+.pm-fold svg .done { fill: none; stroke: var(--color-ember); stroke-width: 2; stroke-linecap: round }
+#pmMiniDot { fill: var(--color-ember) }
+.pm-body { position: absolute; inset: 0 }
+.pm-fold-t { display: grid; justify-items: center; gap: 2px }
+.pm-fold-t b { font: 500 9px/1 var(--font-mono); letter-spacing: 0.24em; text-transform: uppercase; color: var(--color-paper) }
+.pm-fold-t i { font: 400 9px/1 var(--font-mono); font-style: normal; color: var(--color-brass); letter-spacing: 0.06em; white-space: nowrap }
+@keyframes fold-in { from { opacity: 0; transform: translateX(-30px) rotate(-14deg) } }
+#pmMiniDot { transition: transform 0.35s var(--ease) }
+.pmap.open .pm-fold { opacity: 0; pointer-events: none }
+
+.pm-paper {
+  position: absolute; left: 0; top: 50%; width: 150px; pointer-events: auto; visibility: hidden; opacity: 0;
+  transform: translateY(-50%) perspective(700px) rotateY(-75deg) rotate(-1.2deg); transform-origin: left center;
+  transition: transform 0.7s var(--ease), opacity 0.4s, visibility 0s 0.7s; aspect-ratio: 140 / 454; overflow: hidden;
+  background: radial-gradient(ellipse at 30% 20%, var(--paper-hi), var(--color-paper) 70%, var(--paper-lo));
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+}
+.pmap.open .pm-paper {
+  visibility: visible; opacity: 1; transform: translateY(-50%) perspective(700px) rotateY(0) rotate(-1.2deg);
+  transition: transform 0.7s var(--ease), opacity 0.4s, visibility 0s;
+}
+.pm-paper::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; opacity: 0.45;
+  background:
+    linear-gradient(90deg, transparent 49.6%, color-mix(in srgb, var(--ink) 18%, transparent) 50%, transparent 50.4%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+}
+.pm-close {
+  all: unset; position: absolute; z-index: 3; right: 6px; top: 6px; width: 24px; height: 24px; display: grid; place-items: center;
+  font: 500 11px var(--font-mono); color: var(--ink); cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); background: color-mix(in srgb, var(--color-paper) 60%, transparent);
+}
+.pm-close:hover { background: var(--color-paper) }
+.pm-close:focus-visible { outline: 1px solid var(--color-ember) }
+.pm-svg { position: absolute; inset: 0; width: 100%; height: 100% }
+.pm-svg .grid { fill: none; stroke: var(--ink-soft); stroke-width: 0.6; opacity: 0.22 }
+.pm-svg .river { fill: none; stroke: var(--color-steel); stroke-width: 9; stroke-linecap: round; opacity: 0.18 }
+.pm-svg .rails { stroke: var(--ink); stroke-width: 0.7; opacity: 0.3 }
+.pm-svg .route { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 3 4; opacity: 0.55 }
+.pm-svg .done { fill: none; stroke: var(--color-ember); stroke-width: 2.4; stroke-linecap: round }
+.pm-svg .compass { fill: none; stroke: var(--ink); stroke-width: 0.8; opacity: 0.7 }
+.pm-svg .ink-fill { fill: var(--ink); stroke: none }
+.pm-svg .ember-fill { fill: var(--color-ember); stroke: none }
+.pm-svg text { font-family: var(--font-mono); font-size: 7px; fill: var(--ink); opacity: 0.7 }
+.pm-title {
+  position: absolute; left: 12px; top: 10px; right: 34px; margin: 0;
+  font: 500 8.5px/1.3 var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink);
+}
+.pm-title small { display: block; font-size: 7.5px; letter-spacing: 0.12em; opacity: 0.7 }
+.pm-stop { all: unset; position: absolute; left: 0; right: 0; height: 26px; transform: translateY(-50%); cursor: pointer; display: block }
+.pm-dot {
+  position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%;
+  background: var(--color-paper); border: 1.5px solid var(--ink); transition: background 0.3s, transform 0.3s;
+}
+.pm-name {
+  position: absolute; left: 60px; top: 50%; transform: translateY(-50%); font: 500 9px/1 var(--font-mono); letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--ink); white-space: nowrap; transition: color 0.3s, opacity 0.3s;
+}
+.pm-stop:hover .pm-dot, .pm-stop:focus-visible .pm-dot { transform: scale(1.35); background: var(--color-brass) }
+.pm-stop:hover .pm-name { color: var(--color-ember) }
+.pm-stop:focus-visible { outline: 1px solid var(--color-ember); outline-offset: -2px }
+.pm-stop.on .pm-dot { background: var(--color-ember); border-color: var(--color-ember) }
+.pm-stop.on .pm-name { color: var(--color-ember); font-weight: 600 }
+.pm-pin { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; transition: transform 0.25s linear }
+.pm-pin i {
+  position: absolute; left: -7px; top: -19px; width: 14px; height: 14px; background: var(--color-ember);
+  border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+.pm-pin i::after { content: ""; position: absolute; left: 4px; top: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--color-paper) }
+.pm-pin b {
+  position: absolute; left: -6px; top: -36px; font: 500 7px/1 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--color-bg); background: var(--color-ember); padding: 3px 5px; white-space: nowrap; opacity: 0; transition: opacity 0.3s;
+}
+.pmap.open .pm-pin b { opacity: 1 }
+
+@media (min-width: 1200px) and (max-width: 1439px) {
+  .pmap { left: 8px }
+  .pm-fold { width: 48px; padding: 6px 2px 5px; transform: none }
+  .pm-fold svg { width: 30px }
+  .pm-fold-t i { font-size: 8px }
+}
+@media (max-width: 1199px) {
+  .pmap { top: auto; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); left: 14px; transform: none }
+  .pm-fold { width: 48px; padding: 6px 4px 5px; background: color-mix(in srgb, var(--color-bg) 92%, transparent) }
+  .pm-fold svg { width: 30px }
+  .pm-fold-t b { font-size: 8px }
+  .pm-paper { top: auto; bottom: 0; width: 170px; transform: perspective(700px) rotateX(-70deg); transform-origin: bottom left }
+  .pmap.open .pm-paper { transform: none }
+}
+@media (prefers-reduced-motion: reduce) { .pm-fold { animation: none !important } }

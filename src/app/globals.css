@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@import "../styles/base.css";
+@import "../styles/hero.css";
+@import "../styles/scene.css";
+@import "../styles/sections.css";
+@import "../styles/projects.css";
+@import "../styles/routemap.css";
+
+/* ------------------------------------------------------------------
+   Locked tokens (CLAUDE.md §2). No new hues: tints only via color-mix().
+   ------------------------------------------------------------------ */
+@theme {
+  --color-*: initial;
+  --color-bg: #10141d;
+  --color-deep: #0b0e14;
+  --color-panel: #1a1f29;
+  --color-slate: #252c39;
+  --color-steel: #596474;
+  --color-grey2: #aab3c1;
+  --color-grey: #7d8797;
+  --color-paper: #d8dce2;
+  --color-brass: #a07855;
+  --color-ember: #d9692a;
+  --color-wine: #a8481c;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --ease-dossier: cubic-bezier(0.2, 0.65, 0.1, 1);
+}
+
+@theme inline {
+  --font-display: var(--font-roboto-serif-cond), "Roboto Serif", Georgia, serif;
+  --font-head: var(--font-cormorant), "Garamond", "Times New Roman", serif;
+  --font-title: var(--font-dm-serif), "Didot", Georgia, serif;
+  --font-body: var(--font-plex-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "Courier New", monospace;
+}
+
+:root {
+  /* derived lines */
+  --line: color-mix(in srgb, var(--color-steel) 80%, transparent);
+  --hair: color-mix(in srgb, var(--color-paper) 10%, transparent);
+  --ease: var(--ease-dossier);
+
+  /* paper props + wax seal — sanctioned by docs/global-decision.md §3 */
+  --paper-hi: #e9ecf0;
+  --paper-lo: #c3c9d2;
+  --ink: #2b3340;
+  --seal-hi: #e07a3a;
+  --seal-lo: #7a3212;
+  --seal-letter: #f6e3d3;
+
+  /* derived tints (token mixes only) */
+  --ink-soft: color-mix(in srgb, var(--ink) 72%, var(--color-steel));
+  --lamp: color-mix(in srgb, color-mix(in srgb, var(--color-ember) 50%, var(--color-paper)) 70%, var(--color-brass));
+  --lamp-pale: color-mix(in srgb, var(--color-paper) 70%, var(--color-brass));
+  --night: color-mix(in srgb, var(--color-bg) 70%, var(--color-panel));
+  --void: color-mix(in srgb, var(--color-deep) 55%, var(--color-bg));
+
+  color-scheme: dark;
+}
