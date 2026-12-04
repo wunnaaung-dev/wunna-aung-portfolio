@@ -4,11 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 # Wunna Aung · Portfolio
 
-> **Repo state (2026-12-04): pre-scaffold.** Only `CLAUDE.md`, `docs/global-decision.md`,
-> `skills-lock.json` and `.agents/skills/` exist. No `package.json`, no `src/`, no `docs/sections/`,
-> and the folder is not yet a git repo. Sections 3–4 and 9 describe the **target**, not files that exist —
-> scaffold with `pnpm create next-app` (TS, App Router, `src/`, Tailwind, ESLint) and `git init` on `main`
-> before following the branch strategy. Update this note once scaffolded.
+> **Repo state (2026-12-04): `main` scaffolded and ported.** Next.js 16 (App Router, Turbopack, `src/`),
+> Tailwind v4, GSAP + Lenis. The prototype port lives in `src/components/sections/*` with prototype class names
+> kept in `src/styles/*.css` (all colours via token vars / `color-mix()`). `docs/sections/` does not exist yet.
+> Theme branches live in worktrees (§7).
 
 Personal developer portfolio of **Wunna Aung** (Full-Stack Developer, Yangon ↔ Bangkok).
 Concept: a **cinematic digital dossier** — Peaky Blinders-style 1920s British industrial noir
