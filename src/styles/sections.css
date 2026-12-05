@@ -161,7 +161,28 @@
 .cred-hon::before { content: ""; width: 6px; height: 6px; background: var(--lamp); transform: rotate(45deg); flex: none }
 .cred-inst { margin: 0; font: 500 17px var(--font-body); color: var(--color-paper) }
 .cred-sum { margin: 0; color: var(--color-grey2); max-width: 56ch }
-.cred-meta { display: flex; flex-wrap: wrap; gap: 16px 36px; margin: 10px 0 0; padding-top: 16px; border-top: 1px solid var(--hair) }
+.cred-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px 24px;
+  margin: 10px 0 0; padding-top: 16px; border-top: 1px solid var(--hair);
+}
+.cred-meta { display: flex; flex-wrap: wrap; gap: 16px 36px; margin: 0 }
+/* outline link to the awarding body's verification page: no fill, so the honours badge stays the loudest */
+.cred-verify {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; box-sizing: border-box; padding: 10px 16px;
+  border: 1px solid var(--color-brass); color: var(--color-brass); text-decoration: none; white-space: nowrap;
+  font: 500 12px/1 var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase;
+  transition: color 0.3s, border-color 0.3s, background-color 0.3s;
+}
+/* with a verify button beside them, long values may wrap instead of running under it */
+.cred-row:has(.cred-verify) .cred-meta dd { white-space: normal; text-wrap: balance }
+.cred-verify svg { flex: none; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round }
+.cred-verify:hover, .cred-verify:focus-visible {
+  color: var(--color-ember); border-color: var(--color-ember); background: color-mix(in srgb, var(--color-ember) 8%, transparent);
+}
+.cred-verify:focus-visible { outline: 2px solid var(--color-ember); outline-offset: 3px }
+@media (max-width: 819.98px) {
+  .cred-row { grid-template-columns: minmax(0, 1fr); justify-items: start }
+}
 .cred-meta div { display: grid; gap: 4px }
 .cred-meta dt { color: var(--color-grey) }
 .cred-meta dd { margin: 0; font: 500 14px var(--font-mono); color: var(--color-paper); white-space: nowrap }
