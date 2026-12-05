@@ -128,7 +128,7 @@ export default function Projects() {
     else step(dx < 0 ? 1 : -1, false);
   };
 
-  /* deep links: #case-01 … #case-04 */
+  /* deep links: #case-01 … #case-05 */
   useEffect(() => {
     const fromHash = () => {
       const k = cases.findIndex((x) => x.id === location.hash.slice(1));

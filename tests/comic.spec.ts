@@ -8,7 +8,7 @@ test("every case file is exactly three panels in reading order", async ({ page }
   await page.goto("/#projects");
   const tabs = page.getByRole("tab");
   const n = await tabs.count();
-  expect(n).toBe(4);
+  expect(n).toBe(cases.length);
   // tabs: number + title only
   await expect(tabs.first()).toHaveAttribute("aria-label", "Case 01, AgentCraft");
   for (const t of await tabs.all()) await expect(t.locator(":scope > span")).toHaveCount(2);

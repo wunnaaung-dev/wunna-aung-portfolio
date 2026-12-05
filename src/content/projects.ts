@@ -34,9 +34,9 @@ export const cases: CaseFile[] = [
     craft: ["Next.js", "React Flow", "NestJS", "BullMQ", "MongoDB", "OpenAI", "LINE API"],
     shots: [
       { caption: "Workflow builder, completed live run", src: "/shots/agentcraft-1.jpg" },
-      { caption: "Org canvas: departments, managers and workers", src: "/shots/agentcraft-2.jpg" },
+      { caption: "Org canvas: departments, managers and workers", src: "/shots/agentcraft-2-v2.jpg" },
       { caption: "Human review branch: approve or reject", src: "/shots/agentcraft-3.jpg" },
-      { caption: "Workflows generated from a business document", src: "/shots/agentcraft-4.jpg" },
+      { caption: "Workflows generated from a business document", src: "/shots/agentcraft-4-v2.jpg" },
     ],
   },
   {
@@ -53,8 +53,8 @@ export const cases: CaseFile[] = [
     craft: ["Next.js", "TypeScript", "React Query", "Zod"],
     shots: [
       { caption: "Booking detail: status, time window, tax invoice (customer data hidden)", src: "/shots/pms-1.jpg" },
-      { caption: "Booking & Reservation module summary", src: "/shots/pms-4.jpg" },
-      { caption: "Module dashboard with live summary cards", src: "/shots/pms-2.jpg" },
+      { caption: "Booking & Reservation module summary", src: "/shots/pms-4-v2.jpg" },
+      { caption: "Module dashboard with live summary cards", src: "/shots/pms-2-v2.jpg" },
       { caption: "Project, building and floor hierarchy", src: "/shots/pms-3.jpg" },
     ],
   },
@@ -69,9 +69,9 @@ export const cases: CaseFile[] = [
     shots: [
       { caption: "Scoring with weighted AI judges", src: "/shots/competition-4.jpg" },
       { caption: "Name your event: AI drafts the rest in the background", src: "/shots/competition-1.jpg" },
-      { caption: "Event overview", src: "/shots/competition-2.jpg" },
+      { caption: "Event overview", src: "/shots/competition-2-v2.jpg" },
       { caption: "Qualification rounds and judge logic", src: "/shots/competition-3.jpg" },
-      { caption: "Participant team view", src: "/shots/competition-5.jpg" },
+      { caption: "Participant team view", src: "/shots/competition-5-v2.jpg" },
     ],
   },
   {
@@ -86,11 +86,27 @@ export const cases: CaseFile[] = [
     ],
     craft: ["React", "Vite", "shadcn/ui", "Spring Boot API"],
     shots: [
-      { caption: "Pricing rules grouped by client contract (names hidden)", src: "/shots/laundry-1.jpg" },
-      { caption: "Wizard step 3: service level with live price preview", src: "/shots/laundry-2.jpg" },
-      { caption: "Wizard step 4: surcharges", src: "/shots/laundry-3.jpg" },
+      { caption: "Pricing rules grouped by client contract (names hidden)", src: "/shots/laundry-1-v2.jpg" },
+      { caption: "Wizard step 3: service level with live price preview", src: "/shots/laundry-2-v2.jpg" },
+      { caption: "Wizard step 4: surcharges", src: "/shots/laundry-3-v2.jpg" },
       { caption: "Readable IF/THEN rule drawer", src: "/shots/laundry-4.jpg" },
-      { caption: "Active orders with Simulate Intake", src: "/shots/laundry-5.jpg" },
+      { caption: "Active orders with Simulate Intake", src: "/shots/laundry-5-v2.jpg" },
+    ],
+  },
+  {
+    id: "case-05", no: "05", letter: "E", name: "Laco Invoice", year: "2026", status: "Internal product",
+    role: "Built the shared data table",
+    context: "Pulls TikTok Shop and Lazada sales into one place, reconciles them with the company's ERP and issues Thai tax invoices (VAT 7%).",
+    exec: [
+      "Built the reusable data table used across products, customers and orders",
+      "Column sort, hide and reset, filters and CSV export",
+    ],
+    craft: ["React", "TypeScript", "TanStack Table", "TanStack Query"],
+    shots: [
+      { caption: "Products table: per-column sort, search and hide", src: "/shots/invoice-1.jpg" },
+      { caption: "Customer directory on the same table (customer data masked)", src: "/shots/invoice-2.jpg" },
+      { caption: "Marketplace products: mapping rate and ERP status filters", src: "/shots/invoice-3.jpg" },
+      { caption: "Issued Thai tax invoice / receipt, VAT 7% (customer details hidden)", src: "/shots/invoice-4.jpg" },
     ],
   },
 ];
