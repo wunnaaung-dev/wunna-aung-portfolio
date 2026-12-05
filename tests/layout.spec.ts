@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { chapters } from "../src/content/chapters";
+import { chapters } from "../src/content/nav";
 
 const widths = [360, 390, 414, 768, 1440];
 const headings = chapters.map((c) => c.title);

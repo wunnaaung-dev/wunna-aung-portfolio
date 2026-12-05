@@ -7,7 +7,6 @@ import { prefersReduced } from "@/lib/gsap";
 
 const MINI = "M8 48C14 40 12 32 22 28S30 16 38 12";
 const pct = (y: number) => `${((y / 454) * 100).toFixed(3)}%`;
-const pad = (n: number) => String(n).padStart(2, "0");
 
 /** Fixed route map: Yangon → Bangkok, the pin follows the reader down the page. */
 export default function RouteMap() {
@@ -126,7 +125,6 @@ export default function RouteMap() {
         </svg>
         <span className="pm-fold-t">
           <b>Map</b>
-          <i>{pad(k + 1)} / {pad(sections.length)}</i>
         </span>
       </button>
       <div className="pm-paper" id="pmPaper" ref={paper} inert={!open}>

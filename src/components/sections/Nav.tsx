@@ -1,34 +1,56 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import Image from "next/image";
-import { ScrollTrigger } from "@/lib/gsap";
-import { sections, type SectionId } from "@/content/nav";
+import { sections } from "@/content/nav";
+import { useActiveSection } from "@/components/motion/ActiveSection";
+import { useMediaQuery } from "@/lib/useMediaQuery";
+import { prime } from "@/lib/liftSound";
 import NavClock from "@/components/ui/NavClock";
-import MobileMenu from "@/components/ui/MobileMenu";
+import LiftCallButton from "@/components/ui/LiftCallButton";
+import LiftNav, { type LiftNavHandle } from "@/components/ui/LiftNav";
 
 export default function Nav() {
-  const [active, setActive] = useState<SectionId>("hero");
+  const { id: active, index } = useActiveSection();
+  const phone = useMediaQuery("(max-width: 860px)");
+  // `mounted`: the lift dialog exists; `open`: the call button shows ✕ (flips back as the dialog fades)
+  const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
-  const menuBtn = useRef<HTMLButtonElement>(null);
-  const close = useCallback(() => setOpen(false), []);
+  const callBtn = useRef<HTMLButtonElement>(null);
+  const lift = useRef<LiftNavHandle>(null);
 
-  useEffect(() => {
-    const triggers = sections.map(({ id }) =>
-      ScrollTrigger.create({
-        trigger: `#${id}`,
-        start: "top 50%",
-        end: "bottom 50%",
-        onToggle: (self) => self.isActive && setActive(id),
-      }),
-    );
-    return () => triggers.forEach((t) => t.kill());
+  // widened past 860px while open: drop the lift (its unmount restores scroll and the page)
+  if (!phone && mounted) {
+    setMounted(false);
+    setOpen(false);
+  }
+
+  const onFade = useCallback(() => setOpen(false), []);
+  const onClosed = useCallback(() => {
+    setMounted(false);
+    setOpen(false);
+    callBtn.current?.focus({ preventScroll: true });
   }, []);
+  const toggle = () => {
+    prime(); // the lift's sounds may only start inside the visitor's own gesture
+    if (mounted) lift.current?.close();
+    else {
+      setMounted(true);
+      setOpen(true);
+    }
+  };
 
   return (
-    <header className={`nav${open ? " is-open" : ""}`}>
+    <header className="nav">
       <div className="wrap nav-in">
-        <a className="brand" href="#top" aria-label="Wunna Aung, back to top" onClick={close}>
+        <a className="brand" href="#top" aria-label="Wunna Aung, back to top"
+          onClick={(e) => {
+            if (!mounted) return;
+            e.preventDefault();
+            prime();
+            lift.current?.close();
+          }}
+        >
           <Image className="mark" src="/nav-logo-84h.png" width={107} height={84} alt="" aria-hidden priority unoptimized />
           <b>
             Wunna <span className="au">Aung</span>
@@ -45,22 +67,11 @@ export default function Nav() {
             </a>
           ))}
         </nav>
-        <button
-          ref={menuBtn}
-          type="button"
-          className="nav-menu"
-          aria-expanded={open}
-          aria-controls="mobile-menu"
-          onClick={() => setOpen((o) => !o)}
-        >
-          <span className="nm-label">{open ? "Close" : "Menu"}</span>
-          <span className={`nm-icon${open ? " x" : ""}`} aria-hidden="true">
-            <i />
-            <i />
-          </span>
-        </button>
+        {phone && <LiftCallButton ref={callBtn} open={open} index={index} onClick={toggle} />}
       </div>
-      <MobileMenu open={open} active={active} onClose={close} button={menuBtn} />
+      {phone && mounted && (
+        <LiftNav ref={lift} index={index} button={callBtn} onFade={onFade} onClosed={onClosed} />
+      )}
     </header>
   );
 }

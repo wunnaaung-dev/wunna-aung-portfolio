@@ -4,14 +4,14 @@ import { useRef } from "react";
 import { gsap, ScrollTrigger, SplitText, useGSAP, motionOK } from "@/lib/gsap";
 import { Panel } from "./Panel";
 import { PanelGrid } from "./PanelGrid";
-import { chapterFor, type Chapter } from "@/content/chapters";
+import { chapterFor, type ChapterId } from "@/content/nav";
 
 /**
  * Director's Cut chapter title card (theme/directors-cut ChapterCard), framed as a comic splash panel.
  * The title is the section's h2. Smoke, lamp and rule are decorative.
  */
-export function ChapterSplash({ section }: { section: Chapter["id"] }) {
-  const { numeral: no, title, mono } = chapterFor(section);
+export function ChapterSplash({ section }: { section: ChapterId }) {
+  const { n: no, title, mono } = chapterFor(section);
   const root = useRef<HTMLDivElement>(null);
 
   useGSAP(

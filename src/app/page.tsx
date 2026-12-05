@@ -9,6 +9,7 @@ import Education from "@/components/sections/Education";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/sections/Footer";
 import RouteMap from "@/components/ui/RouteMap";
+import { ActiveSectionProvider } from "@/components/motion/ActiveSection";
 
 export default function Home() {
   return (
@@ -16,7 +17,9 @@ export default function Home() {
       <a className="skip" href="#projects">
         Skip to the projects
       </a>
-      <Nav />
+      <ActiveSectionProvider>
+        <Nav />
+      </ActiveSectionProvider>
       <main>
         <Hero />
         <ScrollStory />

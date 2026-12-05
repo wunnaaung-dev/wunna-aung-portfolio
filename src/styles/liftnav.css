@@ -1,0 +1,98 @@
+/* ---------- phone nav (≤ 860px): 1920s lift — call button + floor indicator dialog ---------- */
+
+/* call button: brass ring, ember inner ring, current chapter numeral; ✕ when open */
+.lift-call {
+  all: unset; box-sizing: border-box; position: relative; flex: none; display: grid; place-items: center;
+  width: 44px; height: 44px; margin-right: -4px; cursor: pointer; border-radius: 50%;
+  --lc-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.lift-call::before,
+.lift-call::after { content: ""; position: absolute; border-radius: 50%; pointer-events: none }
+.lift-call::before { inset: 4px; border: 1px solid var(--color-brass) }
+.lift-call::after { inset: 7px; border: 1.5px solid var(--color-ember); transition: opacity 0.35s var(--lc-ease) }
+.lift-call:focus-visible { outline: 2px solid var(--color-ember); outline-offset: 3px }
+.lc-num, .lc-x { grid-area: 1 / 1; transition: transform 0.35s var(--lc-ease), opacity 0.35s var(--lc-ease) }
+.lc-num { font: 400 15px/1 var(--font-display); letter-spacing: 0.02em; text-transform: uppercase; color: var(--color-ember) }
+.lc-x { fill: none; stroke: var(--color-paper); stroke-width: 1.5; stroke-linecap: square; opacity: 0; transform: rotate(-90deg) }
+.lift-call[aria-expanded="true"]::after { opacity: 0 }
+.lift-call[aria-expanded="true"] .lc-num { opacity: 0; transform: scale(0.6) }
+.lift-call[aria-expanded="true"] .lc-x { opacity: 1; transform: none }
+
+/* the dialog sits under the 60px nav bar (+1px border), which stays on top */
+.lift {
+  position: fixed; z-index: 49; left: 0; right: 0; bottom: 0;
+  top: calc(61px + env(safe-area-inset-top, 0px));
+  overflow: hidden; background: var(--color-deep);
+}
+.lift-body {
+  position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain;
+  padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+}
+
+/* doors: riveted steel slats, meeting in the middle, above the content */
+.lift-door {
+  position: absolute; z-index: 2; top: 0; bottom: 0; width: 50%;
+  background: repeating-linear-gradient(90deg, var(--color-slate) 0 21px, color-mix(in srgb, var(--color-steel) 30%, var(--color-slate)) 21px 22px);
+  will-change: transform;
+}
+.lift-door--l { left: 0; border-right: 1px solid var(--color-steel) }
+.lift-door--r { right: 0; border-left: 1px solid var(--color-steel) }
+
+/* floor indicator */
+.lift-head { position: relative; display: grid; justify-items: center; padding-top: 22px }
+
+/* sound toggle: top-right of the dial area (under the doors while they move) */
+.lift-sound {
+  all: unset; box-sizing: border-box; position: absolute; top: 12px; right: 12px; display: grid; place-items: center;
+  width: 36px; height: 36px; border: 1px solid var(--color-slate); border-radius: 50%; cursor: pointer; color: var(--color-grey2);
+}
+.lift-sound[aria-pressed="true"] { color: var(--color-steel) }
+.lift-sound svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round }
+.lift-sound:focus-visible { outline: 2px solid var(--color-ember); outline-offset: 3px }
+.lift-dial { display: block; max-width: 100%; height: auto; overflow: visible }
+.ld-outer { fill: none; stroke: var(--color-brass); stroke-width: 1 }
+.ld-inner, .ld-tick { fill: none; stroke: var(--color-steel); stroke-width: 1 }
+.ld-num { font: 400 17px/1 var(--font-display); text-transform: uppercase; fill: var(--color-grey2); transition: fill 0.25s }
+.ld-num.on { fill: var(--color-ember) }
+.ld-needle line { stroke: var(--color-ember); stroke-width: 2 }
+.ld-needle path { fill: var(--color-ember) }
+.ld-pivot { fill: var(--color-deep); stroke: var(--color-brass); stroke-width: 1 }
+.ld-dot { fill: var(--color-brass) }
+
+.lift-readout { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 6px 0 16px }
+.lift-readout .lbl { font: 500 11px/1 var(--font-mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-grey) }
+.lift-readout b { min-width: 1.6em; text-align: center; font: 400 20px/1 var(--font-display); text-transform: uppercase; color: var(--color-paper) }
+.lift-caret { display: block; fill: color-mix(in srgb, var(--color-steel) 50%, var(--color-deep)); transition: fill 0.25s }
+.lift-caret.on { fill: var(--color-ember) }
+
+/* floor buttons (real anchors) */
+.lift-floors { display: grid; padding-top: 6px; border-top: 1px solid var(--color-slate) }
+.lift-floor {
+  display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: center; gap: 14px;
+  min-height: 52px; padding: 8px 22px; text-decoration: none; color: var(--color-paper);
+}
+.lift-floor:focus-visible { outline: 2px solid var(--color-ember); outline-offset: -2px }
+.lf-key {
+  display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
+  border: 1px solid var(--color-brass); background: transparent;
+  font: 400 15px/1 var(--font-display); text-transform: uppercase; color: var(--color-brass);
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+.lf-title { min-width: 0; font: 400 21px/1.1 var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-paper); transition: color 0.25s }
+.lf-title.mono { font: 500 18px/1.1 var(--font-mono); letter-spacing: -0.01em; text-transform: none }
+.lf-label { font: 500 11px/1 var(--font-mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-grey); white-space: nowrap }
+.lift-floor.on .lf-key { background: var(--color-ember); border-color: var(--color-ember); color: var(--color-deep) }
+.lift-floor.on .lf-title, .lift-floor.on .lf-label { color: var(--color-ember) }
+
+/* footer: issue number | live Yangon clock */
+.lift-foot {
+  position: absolute; z-index: 1; left: 18px; right: 18px; bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+  font: 500 11px/1 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-grey);
+}
+.lift-foot .nav-clock { display: flex; margin: 0; padding: 0 0 0 14px; border-left: 1px solid var(--line) }
+
+@media (prefers-reduced-motion: reduce) {
+  .lift-call::after, .lc-num, .lc-x, .lf-key, .lf-title, .ld-num, .lift-caret { transition: none }
+  .lift-foot .nav-clock i { animation: none }
+}

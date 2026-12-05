@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { chapters } from "../src/content/chapters";
+import { chapters } from "../src/content/nav";
 import { cases } from "../src/content/projects";
 
 const parts = ["1 · The problem", "2 · What I did", "3 · Tech stack"];
@@ -101,7 +101,7 @@ test.describe("reduced motion", () => {
 
 test("each section's only h2 is its chapter splash", async ({ page }) => {
   await page.goto("/");
-  for (const { id, numeral: no, title } of chapters) {
+  for (const { id, n: no, title } of chapters) {
     const sec = page.locator(`section#${id}`);
     const h2 = sec.getByRole("heading", { level: 2 });
     await expect(h2).toHaveCount(1);

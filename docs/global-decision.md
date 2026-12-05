@@ -64,6 +64,19 @@ curtain. Static under `prefers-reduced-motion`. **No fog in other sections.**
 No scroll-progress line under the nav. The nav keeps only its static bottom border; reading position is
 shown by the active nav link (§11b) and the route map.
 
+**Phone nav (≤860px) — the lift.** The 60px bar holds the wordmark and a lift call button (`LiftCallButton`):
+icon only, brass ring + ember inner ring, the current chapter numeral (none over the hero), ✕ when open.
+It opens `LiftNav`, a dialog under the bar: steel doors part on a brass floor-indicator dial (I–VI, ember
+needle), a FLOOR readout, the six chapters as floor buttons, and "No. 1999 | Yangon clock" at the foot.
+Picking a floor swings the needle, closes the doors, jumps to the section behind them, then fades out.
+Reduced motion: no doors, no needle tween, instant show/hide. Desktop (≥861px) never mounts it.
+**Lift sounds** (Web Audio, synthesized — no files): door rumble (+ thunk as the doors meet), brass button
+click, a tick per numeral the needle passes, and an arrival bell (E6 going up, E6–C6 "ding–dong" going down).
+Short and quiet; the AudioContext starts only inside the visitor's own tap/keypress, never on load. A mute
+toggle (top-right of the dial) persists as `localStorage["wa-sound"]`. Reduced motion keeps click + bell
+(no doors → no rumble, no needle sweep → no ticks).
+The phone route-map chip carries no "03 / 07" counter. Chapters live in `src/content/nav.ts`.
+
 ## 7. Hero portrait
 
 The real photo ("Noir_Window_Gaze": half-lit, gazing left out of a rain-streaked window over night Bangkok,
@@ -138,6 +151,8 @@ Active nav link = underline + paper text; no label above it (the old "On file" t
 `aria-current="true"` marks the link of the section in view. The underline is the existing
 `.links a::after` rule (1px, `var(--color-brass)`, `scaleX(0 → 1)` in .6s), shared with hover; in the phone
 drawer it is a 40px underline at the row's left edge. Nothing else in the nav changes with the active section.
+Exception, phone lift only (§6): the active floor row fills its key ember and its label reads "ON FILE",
+and the call button shows the current chapter numeral.
 
 ### c) Telegraph tape (bottom of the hero)
 
@@ -174,7 +189,7 @@ Skills, Projects, Experience, Education and Contact `.sec-note` italic lines.
 ## 14. Chapter splash titles (theme/comic-lite)
 
 Each section opens with a Director’s Cut chapter card in a paper-bordered splash panel. The title is the
-section’s only h2; nav labels are unchanged. Single source: `src/content/chapters.ts`.
+section’s only h2; nav labels are unchanged. Single source: `chapters` in `src/content/nav.ts`.
 
 | Section | Eyebrow | Title |
 |---|---|---|

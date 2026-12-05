@@ -162,9 +162,8 @@
   .issue .nav-clock > span { display: none }
 }
 
-/* ---------- phone masthead (< 820px): wordmark + Menu, the drawer holds the issue and clock ---------- */
-.nav-menu, .mmenu { display: none }
-@media (max-width: 819.98px) {
+/* ---------- phone masthead (≤ 860px): wordmark + lift call button (liftnav.css) ---------- */
+@media (max-width: 860px) {
   .nav {
     position: sticky; inset: 0 auto auto; top: 0;
     background: var(--color-deep); border-bottom: 1px solid var(--line);
@@ -175,54 +174,8 @@
   .brand b { display: block; font-size: 15px; letter-spacing: 0.16em }
   .issue, .links { display: none }
   .cx-hero { padding-top: clamp(16px, 2.4vw, 30px) }
-
-  .nav-menu {
-    all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 10px; flex: none;
-    min-width: 44px; min-height: 44px; margin-right: -8px; padding: 0 8px; cursor: pointer;
-    font: 500 11px/1 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-paper);
-  }
-  .nav-menu:focus-visible { outline: 1px solid var(--color-brass); outline-offset: -2px }
-  .nm-icon { position: relative; width: 18px; height: 10px }
-  .nm-icon i {
-    position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor;
-    transition: transform 0.3s var(--ease), top 0s;
-  }
-  .nm-icon i:first-child { top: 0 }
-  .nm-icon i:last-child { top: 8.5px }
-  .nm-icon.x i { top: 4.25px }
-  .nm-icon.x i:first-child { transform: rotate(45deg) }
-  .nm-icon.x i:last-child { transform: rotate(-45deg) }
-  .nav.is-open .nav-menu { color: var(--color-ember) }
-
-  .mmenu {
-    display: flex; flex-direction: column; position: fixed; left: 0; right: 0; bottom: 0;
-    top: calc(60px + 1px + env(safe-area-inset-top, 0px));
-    padding: 8px 16px calc(16px + env(safe-area-inset-bottom, 0px)); overflow-y: auto; overscroll-behavior: contain;
-    background: var(--color-deep);
-    visibility: hidden; opacity: 0; transform: translateY(-100%);
-    transition: transform 0.35s var(--ease), opacity 0.35s var(--ease), visibility 0s 0.35s;
-  }
-  .mmenu.open { visibility: visible; opacity: 1; transform: none; transition: transform 0.35s var(--ease), opacity 0.35s var(--ease), visibility 0s }
-  .mm-list { display: grid }
-  .mm-row {
-    display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 48px;
-    padding: 8px 0; border-bottom: 1px solid var(--hair); text-decoration: none; color: var(--color-paper);
-  }
-  .mm-row:focus-visible { outline-offset: -1px }
-  .mm-no { font: 500 11px/1 var(--font-mono); letter-spacing: 0.12em; color: var(--color-brass) }
-  .mm-title { font: 400 20px/1.1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase }
-  .mm-title.mono { font: 500 17px/1.1 var(--font-mono); letter-spacing: 0.02em; text-transform: none }
-  .mm-sec { font: 500 10px/1 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-grey) }
-  .mm-row.on, .mm-row.on .mm-no, .mm-row.on .mm-sec { color: var(--color-ember) }
-  .mm-foot {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: auto; padding-top: 20px;
-    font: 500 11px/1 var(--font-mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-paper);
-  }
-  .mm-foot .nav-clock { display: flex; margin: 0; padding: 0 0 0 14px; border-left: 1px solid var(--line) }
-  html.menu-open, html.menu-open body { overflow: hidden }
-}
-@media (max-width: 819.98px) and (prefers-reduced-motion: reduce) {
-  .mmenu, .mmenu.open, .nm-icon i { transition: none }
+  /* lock <html> only: an overflow on <body> too would make it the sticky nav's scroller and park the bar off-screen */
+  html.menu-open { overflow: hidden }
 }
 
 /* ---------- responsive ---------- */
