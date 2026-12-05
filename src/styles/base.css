@@ -94,12 +94,7 @@ body::after {
 }
 .nav-in { display: flex; align-items: center; gap: 28px; height: 68px }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--color-paper); margin-right: auto }
-.mark {
-  width: 34px; height: 34px; display: grid; place-items: center;
-  border: 1px solid var(--color-brass); color: var(--color-brass);
-  font: 400 21px/1 var(--font-display); padding-top: 1px; position: relative;
-}
-.mark::after { content: ""; position: absolute; inset: 3px; border: 1px solid var(--line) }
+.mark { display: block; height: 28px; width: auto; flex: none }
 .brand b { font: 400 21px/1 var(--font-display); letter-spacing: 0.2em; text-transform: uppercase }
 .links { display: flex; align-items: center }
 .links a {

@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   title: "Wunna Aung Noir Portfolio",
   description:
     "Wunna Aung, software engineer. Case files of business software built in Yangon and Bangkok: AI agent workflows, a coworking PMS, a competition platform and an industrial laundry system.",
+  manifest: "/site.webmanifest",
 };
 
 export const viewport: Viewport = { themeColor: "#10141d", colorScheme: "dark" };
