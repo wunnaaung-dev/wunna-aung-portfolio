@@ -11,9 +11,6 @@ import { Caption } from "@/components/comic/Caption";
 import { CoverCity, BtsTrack, InkFilter } from "@/components/comic/CoverCity";
 import { useComicReveal } from "@/components/motion/useComicReveal";
 
-/** Tape line reused as the BTS panel caption (no new copy). */
-const BTS_CAPTION = tape[6];
-
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
   const [note, setNote] = useState("");
@@ -98,7 +95,7 @@ export default function Hero() {
               </svg>
             </div>
             <p className="sfx" aria-hidden="true">Klak—klak</p>
-            <Caption>{BTS_CAPTION}</Caption>
+            <Caption>{hero.btsCaption}</Caption>
           </Panel>
 
           {/* 4 · contents */}
