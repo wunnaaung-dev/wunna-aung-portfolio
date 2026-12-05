@@ -190,9 +190,18 @@
 .cert-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--color-grey) }
 .cert-head h3 { margin: 0; color: var(--color-brass) }
 .cert dl { margin: 0 }
-.cert .row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px; padding: 18px 0; border-bottom: 1px solid var(--hair); align-items: baseline }
+.cert-cols, .cert .row { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) 130px; gap: 24px }
+.cert-cols { padding: 12px 0; border-bottom: 1px solid var(--hair); color: var(--color-grey) }
+.cert-cols span:last-child { text-align: right }
+.cert .row { padding: 18px 0; border-bottom: 1px solid var(--hair); align-items: center }
 .cert dt { font: 400 22px var(--font-title); color: var(--color-paper) }
 .cert dd { margin: 0; font: 400 14px var(--font-mono); color: var(--color-grey2) }
+.cert .cert-v { justify-self: end; text-align: right }
+.cert-v a { display: inline-grid; gap: 4px; padding: 6px 0; min-height: 44px; align-content: center; color: var(--color-brass); text-decoration: none }
+.cert-v-t { font: 500 12px var(--font-mono); text-transform: uppercase; letter-spacing: 0.2em; text-decoration: underline 1px transparent; text-underline-offset: 4px; transition: text-decoration-color 0.2s }
+.cert-v a:hover .cert-v-t, .cert-v a:focus-visible .cert-v-t { text-decoration-color: var(--color-brass) }
+.cert-v a:focus-visible { outline: 1px solid var(--color-brass); outline-offset: 4px }
+.cert-v-s { font: 400 11px var(--font-mono); letter-spacing: 0.04em; color: var(--color-grey) }
 .js .cred .cred-stamp { opacity: 0; transform: scale(1.8) rotate(-16deg) }
 .js .cred.in .cred-stamp { opacity: 0.9; transform: rotate(-4deg); transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 0.55s, opacity 0.15s 0.55s }
 .js .cred .cred-hon { clip-path: inset(0 100% 0 0) }
@@ -201,9 +210,13 @@
 .js .cert.in .row { opacity: 1; transform: none }
 .js .cert.in .row:nth-child(2) { transition-delay: 0.1s }
 .js .cert.in .row:nth-child(3) { transition-delay: 0.2s }
-@media (max-width: 860px) { .creds { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 860px) {
+  .creds { grid-template-columns: minmax(0, 1fr) }
+  .cert-cols { display: none }
+  .cert .row { grid-template-columns: minmax(0, 1fr); gap: 4px; align-items: start }
+  .cert .cert-v { justify-self: start; text-align: left }
+}
 @media (max-width: 560px) {
-  .cert .row { grid-template-columns: minmax(0, 1fr); gap: 4px }
   .cred-top { flex-direction: column-reverse; gap: 18px }
   .cred-stamp { align-self: flex-end }
 }
