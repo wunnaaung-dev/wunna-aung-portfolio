@@ -17,37 +17,27 @@
   align-items: flex-start;
   background: var(--color-bg);
 }
-.cc-city { width: 100%; height: 100%; display: block }
-.cc-city { background: linear-gradient(var(--color-bg), color-mix(in srgb, var(--color-slate) 60%, var(--color-bg)) 70%) }
-.cc-far { fill: color-mix(in srgb, var(--color-steel) 38%, var(--color-slate)) }
-.cc-mid { fill: var(--color-panel); stroke: color-mix(in srgb, var(--color-paper) 14%, transparent); stroke-width: 1.2 }
-.cc-wins rect { fill: var(--lamp); fill-opacity: 0.75; stroke: none }
-.cc-road { fill: var(--color-deep) }
 .cc-bts .beam, .cc-bts .pillar { fill: var(--color-deep) }
 .cc-bts .edge { stroke: var(--color-paper); stroke-opacity: 0.35; stroke-width: 1.5; fill: none }
 .cc-train .car { fill: var(--void); stroke: var(--color-steel); stroke-width: 1.5 }
 .cc-train .win { fill: var(--lamp); fill-opacity: 0.7 }
 .cc-train .head { fill: var(--color-ember) }
-.ink-ember { flood-color: var(--color-ember) }
 
-.cv-stage {
-  left: 30%;
-  right: -4%;
-  -webkit-mask-image:
-    radial-gradient(ellipse 52% 54% at 50% 44%, black 42%, rgb(0 0 0 / 0.55) 70%, transparent 98%),
-    linear-gradient(transparent 0, black 12%, black 70%, transparent 98%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    radial-gradient(ellipse 52% 54% at 50% 44%, black 42%, rgb(0 0 0 / 0.55) 70%, transparent 98%),
-    linear-gradient(transparent 0, black 12%, black 70%, transparent 98%);
-  mask-composite: intersect;
+/* the portrait fills the panel in full colour (PortraitImage); the panel border is the frame */
+.cv-fade { position: absolute; inset: 0; background: linear-gradient(transparent 70%, color-mix(in srgb, var(--color-deep) 75%, transparent) 100%) }
+/* rain: faint, kept off the face */
+.cv-art::before {
+  content: "";
+  background: repeating-linear-gradient(103deg, color-mix(in srgb, var(--color-grey2) 6%, transparent) 0 1px, transparent 1px 9px);
+  -webkit-mask: radial-gradient(ellipse 30% 26% at 46% 34%, transparent 60%, black 100%);
+  mask: radial-gradient(ellipse 30% 26% at 46% 34%, transparent 60%, black 100%);
 }
-.cv-photo {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 24%;
-  filter: url(#ink);
+/* halftone: a thin band along the bottom edge only — the face is never dotted */
+.cv-art::after {
+  content: "";
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-paper) 10%, transparent) 1px, transparent 1.5px) 0 0 / 6px 6px;
+  -webkit-mask: linear-gradient(to top, black 0, transparent 18%);
+  mask: linear-gradient(to top, black 0, transparent 18%);
 }
 .cv-art .cap { margin: 0 }
 .cv-plate {
@@ -175,7 +165,6 @@
 /* ---------- responsive ---------- */
 @media (max-width: 819.98px) {
   .cv-art { min-height: 0; aspect-ratio: 4 / 5 }
-  .cv-stage { left: 0; right: 0 }
   .cv-bts { min-height: 190px }
   .cv-contents ol { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px }
   .tp-item { font-size: 10.5px; padding: 12px 0 }

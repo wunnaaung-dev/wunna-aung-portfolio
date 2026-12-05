@@ -41,6 +41,37 @@ test("panels wipe in and settle with no clip", async ({ page }) => {
   for (const c of clips) expect(c).toBe("none");
 });
 
+const PHOTO_FILTER = "saturate(0.92) contrast(1.04) brightness(1.04)";
+/** every filter on the portrait and its ancestors: only the Director's Cut treatment may remain */
+const filtersOnPhoto = (el: Element) => {
+  const out: string[] = [];
+  for (let e: Element | null = el; e && e !== document.documentElement; e = e.parentElement) {
+    const f = getComputedStyle(e).filter;
+    if (f !== "none") out.push(f);
+  }
+  return out;
+};
+
+test("cover portrait is full colour with the Director's Cut treatment only", async ({ page }) => {
+  await page.goto("/");
+  const photo = page.locator(".cv-art .pt-photo");
+  await expect(photo).toHaveCSS("opacity", "1", { timeout: 5000 });
+  expect(await photo.evaluate(filtersOnPhoto)).toEqual([PHOTO_FILTER]);
+  await expect(photo).toHaveCSS("object-position", "50% 24%");
+  expect(await page.locator(".cv-art .pt").evaluate((e) => getComputedStyle(e).maskImage)).toBe("none");
+});
+
+test.describe("reduced motion", () => {
+  test.use({ reducedMotion: "reduce" });
+  test("cover portrait is static, full colour and visible", async ({ page }) => {
+    await page.goto("/");
+    const photo = page.locator(".cv-art .pt-photo");
+    await expect(photo).toBeVisible();
+    expect(await photo.evaluate((e) => [getComputedStyle(e).opacity, getComputedStyle(e).transform])).toEqual(["1", "none"]);
+    expect(await photo.evaluate(filtersOnPhoto)).toEqual([PHOTO_FILTER]);
+  });
+});
+
 test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
   test("every panel and caption is static and visible", async ({ page }) => {

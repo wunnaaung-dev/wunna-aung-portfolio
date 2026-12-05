@@ -1,41 +1,44 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Image from "next/image";
 import { hero, tape } from "@/content/hero";
 import { sections } from "@/content/nav";
 import { contact, RESUME_URL } from "@/content/contact";
 import { Panel } from "@/components/comic/Panel";
 import { PanelGrid } from "@/components/comic/PanelGrid";
 import { Caption } from "@/components/comic/Caption";
-import { CoverCity, BtsTrack, InkFilter } from "@/components/comic/CoverCity";
+import { BtsTrack } from "@/components/comic/BtsTrack";
+import { PortraitImage } from "@/components/portrait/PortraitImage";
 import { useComicReveal } from "@/components/motion/useComicReveal";
+import { gsap, useGSAP, motionOK } from "@/lib/gsap";
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
   const [note, setNote] = useState("");
   useComicReveal(root, { immediate: true, instantSkip: true });
 
+  // Director's Cut portrait entry: fades in + slides 14px at 1.0s (after the 0.5s panel wipe)
+  useGSAP(
+    () => {
+      if (!motionOK() || document.documentElement.classList.contains("hero-instant")) return;
+      const q = gsap.utils.selector(root);
+      gsap
+        .timeline()
+        .to(q(".pt-photo"), { opacity: 1, x: 0, duration: 1.8, ease: "power3.out" }, 1.0)
+        .to(q(".pt-glow"), { opacity: 1, duration: 1.2, ease: "power1.out" }, 1.6);
+    },
+    { scope: root },
+  );
+
   return (
     <section className="hero cx-hero" id="hero" aria-labelledby="name" ref={root}>
-      <InkFilter />
       <div className="wrap">
         <PanelGrid className="cover-grid">
           {/* 1 · cover art */}
-          <Panel as="figure" ground="bg" rain halftone className="cv-art" span={{ col: "1 / 8", row: "1 / span 2" }}>
-            <div className="cp-fill cv-scene" aria-hidden="true">
-              <CoverCity />
-            </div>
+          <Panel as="figure" ground="bg" className="cv-art" span={{ col: "1 / 8", row: "1 / span 2" }}>
             <div className="cp-fill cv-stage">
-              <Image
-                className="cv-photo"
-                src={hero.portrait.webp}
-                width={hero.portrait.width}
-                height={hero.portrait.height}
-                alt={hero.portrait.alt}
-                sizes="(max-width: 820px) 92vw, 560px"
-                preload
-              />
+              <PortraitImage sizes="(max-width: 820px) 92vw, 760px" />
+              <div className="cv-fade" aria-hidden="true" />
             </div>
             <Caption>{hero.dossier}</Caption>
             <figcaption className="lbl cv-plate">{hero.plate}</figcaption>
