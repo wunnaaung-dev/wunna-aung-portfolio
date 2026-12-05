@@ -30,14 +30,25 @@ export default function Education() {
               <p className="cred-hon">{c.honours}</p>
               <p className="cred-inst">{c.institution}</p>
               <p className="cred-sum">{c.summary}</p>
-              <dl className="cred-meta">
-                {c.meta.map((m) => (
-                  <div key={m.label}>
-                    <dt className="lbl">{m.label}</dt>
-                    <dd>{m.value}</dd>
-                  </div>
-                ))}
-              </dl>
+              <div className="cred-row">
+                <dl className="cred-meta">
+                  {c.meta.map((m) => (
+                    <div key={m.label}>
+                      <dt className="lbl">{m.label}</dt>
+                      <dd>{m.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+                {c.verifyUrl && (
+                  <a className="cred-verify" href={c.verifyUrl} target="_blank" rel="noopener noreferrer" aria-label={c.verifyLabel}>
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <path d="M8 1.5 2.5 3.5v4c0 3.2 2.3 5.9 5.5 7 3.2-1.1 5.5-3.8 5.5-7v-4Z" />
+                      <path d="m5.5 8 1.8 1.8L10.8 6.3" />
+                    </svg>
+                    Verify degree <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
             </article>
           ))}
         </div>
