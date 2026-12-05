@@ -1,8 +1,5 @@
 /* ---------- projects: case files as comic panels (theme/comic-lite) ---------- */
 .pj-bar { display: flex; justify-content: flex-end; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 22px }
-.pj-hint { margin: 0; color: var(--color-grey) }
-.pj-hint-t { display: none }
-@media (hover: none) { .pj-hint-d { display: none } .pj-hint-t { display: inline } }
 .pj-nav { display: flex; align-items: center; gap: 10px }
 .pj-nav-b {
   all: unset; box-sizing: border-box; cursor: pointer; width: 38px; height: 38px; display: grid; place-items: center;
@@ -83,8 +80,7 @@
   .g-arrow { opacity: 1; width: 40px; height: 40px }
   .g-arrow.prev { left: 14px }
   .g-arrow.next { right: 14px }
-  .pj-bar { justify-content: space-between; margin-bottom: 14px; flex-wrap: nowrap; gap: 12px }
-  .pj-hint { font-size: 10px; flex: 1 1 auto; min-width: 0 }
+  .pj-bar { justify-content: flex-end; margin-bottom: 14px; flex-wrap: nowrap; gap: 12px }
   .pj-nav { flex: 0 0 auto; gap: 6px }
   .pj-nav-b { width: 36px; height: 36px }
   .pj-count { min-width: 0 }
