@@ -5,6 +5,19 @@ import { gsap, ScrollTrigger, useGSAP, motionOK } from "@/lib/gsap";
 import * as D from "./scene-data";
 
 const iv = (k: number, n: number) => ({ "--i": (k / (n - 1)).toFixed(3) }) as CSSProperties;
+/** pillars stagger by their raw index (90ms each, scene.css) */
+const pv = (k: number) => ({ "--k": k }) as CSSProperties;
+
+/**
+ * Total scroll the scene occupies, in vh: its own 100vh plus the pinned distance.
+ * The only knob for "how long the city takes"; every stage below is a fraction of pin progress.
+ */
+const SCENE_VH = 420;
+const SCENE_VH_PHONE = 320; // below 820px a long pin feels heavier on touch
+const sceneVH = () => (window.innerWidth < 820 ? SCENE_VH_PHONE : SCENE_VH);
+
+/** stage thresholds on pin progress p; p .52 → .80 is the hold (full city, nothing new) */
+const S2 = 0.16, S3 = 0.34, S4 = 0.52, FADE_FROM = 0.8;
 
 function Windows({ list }: { list: D.Win[] }) {
   return (
@@ -272,7 +285,7 @@ function City() {
         <path d="M0 238.5H1440" className="beam-edge" />
         <g className="pillar">
           {D.farPillars.map((x, k) => (
-            <rect key={x} x={x} y={246} width={6} height={60} style={iv(k, 7)} />
+            <rect key={x} x={x} y={246} width={6} height={60} style={pv(k)} />
           ))}
         </g>
         <g transform="translate(0 54.5) scale(.62)">
@@ -311,7 +324,7 @@ function City() {
         </g>
         <g className="pillar">
           {D.nearPillars.map((x, k) => (
-            <path key={x} d={`M${x} 308H${x + 28}L${x + 20} 316V428H${x + 8}V316Z`} style={iv(k, 10)} />
+            <path key={x} d={`M${x} 308H${x + 28}L${x + 20} 316V428H${x + 8}V316Z`} style={pv(k)} />
           ))}
         </g>
         <g transform="translate(0 464) scale(1.4)" className="lane-e">
@@ -356,14 +369,16 @@ export default function ScrollStory() {
       ScrollTrigger.create({
         trigger: scene,
         start: "top top",
-        end: "+=180%",
+        end: () => `+=${((sceneVH() - 100) / 100) * window.innerHeight}`,
+        invalidateOnRefresh: true,
         pin: true,
         anticipatePin: 1,
         onUpdate: (self) => {
           const p = self.progress;
-          n = p > 0.47 ? 4 : p > 0.3 ? 3 : p > 0.13 ? 2 : 1;
+          n = p > S4 ? 4 : p > S3 ? 3 : p > S2 ? 2 : 1;
           stage(n);
-          const f = Math.min(1, Math.max(0, (1 - p) / 0.22));
+          // hand-off: the city dissolves from FADE_FROM to the end of the pin
+          const f = Math.min(1, Math.max(0, (1 - p) / (1 - FADE_FROM)));
           gsap.set(city, { opacity: 0.72 * f, yPercent: (1 - f) * -3, scale: 1.03 - 0.03 * f });
         },
       });
