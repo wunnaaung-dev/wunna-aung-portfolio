@@ -41,7 +41,7 @@ test("cover keeps its plate caption, contents and wire", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator(".cv-plate")).toHaveText("Plate I · Bangkok, night");
   const contents = page.getByRole("navigation", { name: "Contents" }).getByRole("link");
-  await expect(contents).toHaveText(["1About", "2Skills", "3Projects", "4Experience", "5Education", "6Contact"]);
+  await expect(contents).toHaveText(["1About", "2Experience", "3Skills", "4Education", "5Projects", "6Contact"]);
   await expect(page.locator(".tape")).toHaveAttribute("role", "marquee");
 });
 

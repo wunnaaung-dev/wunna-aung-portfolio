@@ -68,12 +68,8 @@ export default function Hero() {
               ))}
             </dl>
             <div className="cv-actions">
-              <a className="cta" href={hero.cta.href}>
-                {hero.cta.label}
-                <i aria-hidden="true">→</i>
-              </a>
               <a
-                className="cv-resume"
+                className="cc-resume cv-resume"
                 href={RESUME_URL || "#contact"}
                 {...(RESUME_URL ? { download: "Wunna-Aung-Resume.pdf", target: "_blank", rel: "noopener" } : {})}
                 onClick={(e) => {
@@ -82,7 +78,15 @@ export default function Hero() {
                   setNote(contact.resume.missing);
                 }}
               >
-                {contact.resume.label}
+                <span className="ic" aria-hidden="true">↓</span>
+                <span>
+                  <b>{contact.resume.label}</b>
+                  <small>{contact.resume.sub}</small>
+                </span>
+              </a>
+              <a className="cta cta-2" href={hero.cta.href}>
+                {hero.cta.label}
+                <i aria-hidden="true">→</i>
               </a>
             </div>
             <p className="lbl cv-note" role="status">

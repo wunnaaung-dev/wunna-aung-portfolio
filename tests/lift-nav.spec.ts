@@ -39,8 +39,8 @@ test("call button tracks the chapter, the lift rides to a floor", async ({ page 
   await expect(btn).toHaveText("");
 
   await scrollToSection(page, "skills");
-  await expect(btn).toHaveText("II");
-  await expect(btn).toHaveAttribute("aria-label", "Open menu, current chapter II");
+  await expect(btn).toHaveText("III");
+  await expect(btn).toHaveAttribute("aria-label", "Open menu, current chapter III");
 
   await tapCall(page);
   const lift = page.locator("#liftNav");
@@ -52,7 +52,7 @@ test("call button tracks the chapter, the lift rides to a floor", async ({ page 
   expect(top).toBeGreaterThanOrEqual(0);
   expect(top).toBeLessThan(60);
   await expect(lift.getByRole("link")).toHaveCount(6);
-  const current = lift.getByRole("link", { name: "Chapter II, The Stack, Skills" });
+  const current = lift.getByRole("link", { name: "Chapter III, The Stack, Skills" });
   await expect(current).toHaveAttribute("aria-current", "true");
   await expect(current).toContainText("On file");
   await expect(current).toBeFocused();
@@ -71,7 +71,7 @@ test("call button tracks the chapter, the lift rides to a floor", async ({ page 
     .poll(() => page.evaluate(() => Math.abs(document.getElementById("projects")!.getBoundingClientRect().top)), { timeout: 5000 })
     .toBeLessThan(140);
   expect(await page.evaluate(() => location.hash)).toBe("#projects");
-  await expect(btn).toHaveText("III");
+  await expect(btn).toHaveText("V");
   await expect(btn).toHaveAttribute("aria-expanded", "false");
   await expect(page.locator("main")).toHaveJSProperty("inert", false);
   expect(await noSideScroll(page)).toBeLessThanOrEqual(0);
@@ -106,7 +106,7 @@ test.describe("reduced motion", () => {
     await expect
       .poll(() => page.evaluate(() => Math.abs(document.getElementById("projects")!.getBoundingClientRect().top)), { timeout: 3000 })
       .toBeLessThan(140);
-    await expect(page.locator(".lift-call")).toHaveText("III");
+    await expect(page.locator(".lift-call")).toHaveText("V");
   });
 });
 

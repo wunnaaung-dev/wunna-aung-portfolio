@@ -80,7 +80,7 @@ async function ride(page: Page, title: RegExp) {
   await expect(lift).toHaveCount(0, { timeout: 4000 });
 }
 
-test("nothing plays on load; ding goes up II → III and down III → I", async ({ page }) => {
+test("nothing plays on load; ding goes up III → V and down V → I", async ({ page }) => {
   await load(page);
   expect(await page.evaluate(() => (window as unknown as Win).__ctxCount)).toBe(0);
 

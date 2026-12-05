@@ -1,10 +1,10 @@
 export const sections = [
   { id: "hero", label: "Hero" },
   { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
+  { id: "skills", label: "Skills" },
   { id: "education", label: "Education" },
+  { id: "projects", label: "Projects" },
   { id: "contact", label: "Contact" },
 ] as const;
 
@@ -35,10 +35,10 @@ export type Chapter = {
 
 export const chapters = [
   { id: "about", n: "I", title: "git init", label: "About", href: "#about", mono: true },
-  { id: "skills", n: "II", title: "The Stack", label: "Skills", href: "#skills" },
-  { id: "projects", n: "III", title: "The Case Files", label: "Projects", href: "#projects" },
-  { id: "experience", n: "IV", title: "Commit History", label: "Experience", href: "#experience" },
-  { id: "education", n: "V", title: "The Source Code", label: "Education", href: "#education" },
+  { id: "experience", n: "II", title: "Commit History", label: "Experience", href: "#experience" },
+  { id: "skills", n: "III", title: "The Stack", label: "Skills", href: "#skills" },
+  { id: "education", n: "IV", title: "The Source Code", label: "Education", href: "#education" },
+  { id: "projects", n: "V", title: "The Case Files", label: "Projects", href: "#projects" },
   { id: "contact", n: "VI", title: "Open a Ticket", label: "Contact", href: "#contact" },
 ] as const satisfies readonly Chapter[];
 

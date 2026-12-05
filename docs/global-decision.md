@@ -189,15 +189,15 @@ Skills, Projects, Experience, Education and Contact `.sec-note` italic lines.
 ## 14. Chapter splash titles (theme/comic-lite)
 
 Each section opens with a Director’s Cut chapter card in a paper-bordered splash panel. The title is the
-section’s only h2; nav labels are unchanged. Single source: `chapters` in `src/content/nav.ts`.
+section’s only h2; nav labels are unchanged. Page order follows the chapter numbers. Single source: `chapters` in `src/content/nav.ts`.
 
 | Section | Eyebrow | Title |
 |---|---|---|
 | About | Chapter I | `git init` |
-| Skills | Chapter II | The Stack |
-| Projects | Chapter III | The Case Files |
-| Experience | Chapter IV | Commit History |
-| Education | Chapter V | The Source Code |
+| Experience | Chapter II | Commit History |
+| Skills | Chapter III | The Stack |
+| Education | Chapter IV | The Source Code |
+| Projects | Chapter V | The Case Files |
 | Contact | Chapter VI | Open a Ticket |
 
 - `git init` is code: IBM Plex Mono 500, lowercase (never uppercased), one line, letter-spacing −.01em,

@@ -72,7 +72,7 @@ Both layers must survive on every branch, every section, every animation.
   Cormorant Garamond (italic ledes/notes), DM Serif Display (small titles), IBM Plex Sans (body),
   IBM Plex Mono (labels). No other fonts. Never synthesize italic on the display font.
 - **Content:** English only (`<html lang="en">`). Full name "Wunna Aung".
-  Section order: **Hero → (Scroll story) → About → Skills → Projects → Experience → Education → Contact → Footer**.
+  Section order: **Hero → (Scroll story) → About → Experience → Skills → Education → Projects → Contact → Footer**.
   Do not rewrite copy. No "Open to work" anywhere. No side notes beside section titles.
 - Hero caption **"Plate I · Bangkok, night"** stays.
 

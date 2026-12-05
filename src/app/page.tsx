@@ -24,10 +24,10 @@ export default function Home() {
         <Hero />
         <ScrollStory />
         <About />
-        <Skills />
-        <Projects />
         <Experience />
+        <Skills />
         <Education />
+        <Projects />
         <Contact />
       </main>
       <Footer />
