@@ -149,11 +149,6 @@ export default function Projects() {
 
         <div className="pj rv">
           <div className="pj-bar">
-            <p className="lbl pj-hint">
-              <span className="pj-hint-d">← → or drag</span>
-              <span className="pj-hint-t">Swipe</span> to switch files · <span className="pj-hint-d">click</span>
-              <span className="pj-hint-t">tap</span> a plate to enlarge
-            </p>
             <div className="pj-nav" role="group" aria-label="Case files navigation">
               <button type="button" className="pj-nav-b" aria-label="Previous case file" onClick={() => step(-1, false)}>←</button>
               <span className="pj-count lbl" aria-live="polite">
