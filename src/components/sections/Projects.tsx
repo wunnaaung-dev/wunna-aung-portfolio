@@ -3,8 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { cases, projectsHead } from "@/content/projects";
-import { SectionHead } from "@/components/ui/SectionHead";
-import { useReveal } from "@/components/motion/useReveal";
+import { Panel } from "@/components/comic/Panel";
+import { PanelGrid } from "@/components/comic/PanelGrid";
+import { Caption } from "@/components/comic/Caption";
+import { Stamp } from "@/components/comic/Stamp";
+import { useComicReveal } from "@/components/motion/useComicReveal";
 import { scrollToEl } from "@/components/motion/SmoothScroll";
 import { prefersReduced } from "@/lib/gsap";
 import Lightbox from "@/components/ui/Lightbox";
@@ -24,7 +27,6 @@ export default function Projects() {
   const [lbOpen, setLbOpen] = useState(false);
   const [edges, setEdges] = useState({ l: false, r: false, drag: false });
   const [playKey, setPlayKey] = useState(0);
-  useReveal(root);
 
   const c = cases[cur];
   const n = cases.length;
@@ -141,13 +143,24 @@ export default function Projects() {
   }, [select]);
 
   const shot = c.shots[plate];
+  // panels wipe in on scroll the first time, then again on every case switch
+  useComicReveal(root, { immediate: playKey > 0, deps: [playKey] });
 
   return (
     <section className="sec" id="projects" aria-labelledby="projects-h" ref={root}>
       <div className="wrap">
-        <SectionHead eyebrow={projectsHead.eyebrow} title={projectsHead.title} id="projects-h" />
+        <header className="ch-head">
+          <Caption as="h2" className="cap-head" id="projects-h">
+            <span className="cap-eb">{projectsHead.eyebrow}</span>
+            <span className="cap-t">
+              {projectsHead.title.before}
+              <em>{projectsHead.title.em}</em>
+              {projectsHead.title.after}
+            </span>
+          </Caption>
+        </header>
 
-        <div className="pj rv">
+        <div className="pj">
           <div className="pj-bar">
             <p className="lbl pj-hint">
               <span className="pj-hint-d">← → or drag</span>
@@ -200,7 +213,7 @@ export default function Projects() {
           </div>
 
           <div
-            className={`pj-panel${playKey > 0 && !prefersReduced() ? " show" : ""}`}
+            className="pj-panel"
             id="pjPanel"
             role="tabpanel"
             aria-labelledby={`tab-${c.id}`}
@@ -209,89 +222,94 @@ export default function Projects() {
             onTouchStart={onTouchStart}
             onTouchEnd={onTouchEnd}
           >
-            <div className="g">
-              <div
-                className="g-main"
-                onKeyDown={(e) => {
-                  if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); move(e.key === "ArrowRight" ? 1 : -1); }
-                }}
-              >
-                <div className="ev-frame">
-                  <button type="button" className="g-open" aria-label="Enlarge plate" onClick={() => setLbOpen(true)}>
-                    <div className="ev-clip">
-                      <div className="ev-in">
-                        <Image src={shot.src} alt={`${c.name}: ${shot.caption}`} width={1600} height={1000} sizes="(max-width: 860px) 92vw, 640px" />
-                      </div>
-                    </div>
-                  </button>
-                  <button type="button" className="g-arrow prev" aria-label="Previous plate" onClick={() => move(-1)}>←</button>
-                  <button type="button" className="g-arrow next" aria-label="Next plate" onClick={() => move(1)}>→</button>
-                  <span className="g-badge">
-                    {plateCode(c.letter, plate)} · {plate + 1} / {c.shots.length}
-                  </span>
-                </div>
-              </div>
-              <p className="g-cap">
-                <b>Evidence {plateCode(c.letter, plate)}</b>
-                <span>{shot.caption}</span>
-              </p>
-              <div className="g-thumbs" role="group" aria-label="Plates" ref={thumbsEl}>
-                {c.shots.map((s, k) => (
-                  <button
-                    key={s.src}
-                    type="button"
-                    className="g-thumb"
-                    aria-label={`Plate ${plateCode(c.letter, k)}`}
-                    aria-pressed={k === plate}
-                    onClick={() => setPlate(k)}
-                  >
-                    <Image src={s.src} alt="" width={240} height={150} sizes="120px" />
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="file">
-              <div className="f-head">
-                <span className="lbl cf">Case File No. {c.no}</span>
-              </div>
+            <header className="pj-title">
+              <span className="lbl cf">Case File No. {c.no}</span>
               <h3>{c.name}</h3>
-              <div className="f-story">
-                <section className="part">
-                  <h4 className="lbl"><span className="pn">01</span>Background</h4>
-                  <p className="lede">{c.context}</p>
-                  {c.challenge && <p>{c.challenge}</p>}
-                </section>
-                <section className="part">
-                  <h4 className="lbl"><span className="pn">02</span>How I solved it</h4>
-                  {c.approach && <p>{c.approach}</p>}
-                  <ul className="diamond-list">
-                    {c.exec.map((x) => (
-                      <li key={x}>{x}</li>
+            </header>
+
+            <PanelGrid className="pj-grid">
+              {/* 1 · the problem */}
+              <Panel as="section" className="pj-p1" span={{ col: "1 / 6", row: "1" }} aria-labelledby={`${c.id}-p1`}>
+                <Caption as="h4" id={`${c.id}-p1`}>
+                  <b>1</b> · The problem
+                </Caption>
+                <p className="lede">{c.context}</p>
+                {c.challenge && <p>{c.challenge}</p>}
+              </Panel>
+
+              {/* 2 · what I did (with the evidence plates) */}
+              <Panel as="section" className="pj-p2" span={{ col: "6 / 13", row: "1 / span 2" }} aria-labelledby={`${c.id}-p2`}>
+                <Caption as="h4" id={`${c.id}-p2`}>
+                  <b>2</b> · What I did
+                </Caption>
+                {c.approach && <p>{c.approach}</p>}
+                <ul className="diamond-list">
+                  {c.exec.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+                <div className="g">
+                  <div
+                    className="g-main"
+                    onKeyDown={(e) => {
+                      if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); move(e.key === "ArrowRight" ? 1 : -1); }
+                    }}
+                  >
+                    <div className="ev-frame">
+                      <button type="button" className="g-open" aria-label="Enlarge plate" onClick={() => setLbOpen(true)}>
+                        <div className="ev-clip">
+                          <div className="ev-in">
+                            <Image src={shot.src} alt={`${c.name}: ${shot.caption}`} width={1600} height={1000} sizes="(max-width: 820px) 88vw, 680px" />
+                          </div>
+                        </div>
+                      </button>
+                      <button type="button" className="g-arrow prev" aria-label="Previous plate" onClick={() => move(-1)}>←</button>
+                      <button type="button" className="g-arrow next" aria-label="Next plate" onClick={() => move(1)}>→</button>
+                      <span className="g-badge">
+                        {plateCode(c.letter, plate)} · {plate + 1} / {c.shots.length}
+                      </span>
+                    </div>
+                  </div>
+                  <p className="g-cap">
+                    <b>Evidence {plateCode(c.letter, plate)}</b>
+                    <span>{shot.caption}</span>
+                  </p>
+                  <div className="g-thumbs" role="group" aria-label="Plates" ref={thumbsEl}>
+                    {c.shots.map((s, k) => (
+                      <button
+                        key={s.src}
+                        type="button"
+                        className="g-thumb"
+                        aria-label={`Plate ${plateCode(c.letter, k)}`}
+                        aria-pressed={k === plate}
+                        onClick={() => setPlate(k)}
+                      >
+                        <Image src={s.src} alt="" width={240} height={150} sizes="120px" />
+                      </button>
                     ))}
-                  </ul>
-                  {c.result && (
-                    <p className="res">
-                      <span className="lbl">Result</span>
-                      {c.result}
-                    </p>
-                  )}
-                </section>
-                <section className="part">
-                  <h4 className="lbl"><span className="pn">03</span>Tech stack</h4>
-                  <ul className="craft">
-                    {c.craft.map((x) => (
-                      <li key={x}>{x}</li>
-                    ))}
-                  </ul>
-                </section>
+                  </div>
+                </div>
+              </Panel>
+
+              {/* 3 · the result */}
+              <Panel as="section" ground="paper" halftone className="pj-p3" span={{ col: "1 / 6", row: "2" }} aria-labelledby={`${c.id}-p3`}>
+                <Caption as="h4" id={`${c.id}-p3`}>
+                  <b>3</b> · The result
+                </Caption>
+                <Stamp size="lg">{c.status}</Stamp>
+                {c.result && <p className="res">{c.result}</p>}
+                <ul className="craft" aria-label="Tech stack">
+                  {c.craft.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
                 {c.link && (
                   <a className="visit" href={c.link} target="_blank" rel="noopener">
                     Visit the live site ↗
                   </a>
                 )}
-              </div>
-            </div>
+              </Panel>
+            </PanelGrid>
 
             <nav className="pj-step" aria-label="Case navigation">
               <button type="button" onClick={() => { select(prev); scrollToEl(document.getElementById("projects")); }}>
