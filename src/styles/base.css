@@ -113,12 +113,6 @@ body::after {
 }
 .links a:hover, .links a[aria-current="true"] { color: var(--color-paper) }
 .links a:hover::after, .links a[aria-current="true"]::after { transform: scaleX(1) }
-.links a[aria-current="true"]::before {
-  content: "On file"; position: absolute; left: 50%; top: -7px; transform: translateX(-50%);
-  font: 500 8px/1 var(--font-mono); letter-spacing: 0.24em; color: var(--color-ember); white-space: nowrap;
-  animation: onfile 0.45s var(--ease) both;
-}
-@keyframes onfile { from { opacity: 0; transform: translate(-50%, 4px) } to { opacity: 1; transform: translateX(-50%) } }
 .menu {
   display: none; background: none; border: 1px solid var(--line); color: var(--color-paper);
   font: 500 11px/1 var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase; padding: 0 14px; height: 40px; cursor: pointer;
@@ -147,7 +141,6 @@ time.ygn-time .c { animation: tick 2s steps(1) infinite }
   .links.open { display: flex }
   .links a { padding: 15px 0; font-size: 13px; border-left: 0 !important; border-top: 1px solid var(--hair) }
   .links a::after { left: 0; right: auto; width: 40px }
-  .links a[aria-current="true"]::before { left: auto; right: 4px; top: 50%; transform: translateY(-50%); animation: none }
   .menu { display: block }
   .nav-in { gap: 12px }
 }
