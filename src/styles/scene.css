@@ -3,9 +3,24 @@
   position: relative;
   height: 100vh;
   height: 100svh;
+}
+.scene-pin {
+  position: relative; height: 100%; overflow: hidden;
   background: linear-gradient(var(--color-bg), color-mix(in srgb, var(--color-bg) 60%, var(--color-slate)) 55%, var(--color-bg));
 }
-.scene-pin { position: relative; height: 100%; overflow: hidden }
+
+/* motion layer only (reduced motion never gets html.js): a sticky pin on a SCENE_VH-tall track,
+   and About gated over the track's last viewport so it cross-fades in as the city dissolves */
+.js .scene { height: calc(var(--scene-vh) * 1vh) }
+.js .scene-pin { position: sticky; top: 0; height: 100vh; height: 100svh }
+.js .gate {
+  margin-top: -100vh; margin-top: -100svh; position: relative; z-index: 3; background: var(--color-bg);
+  opacity: 0; transition: opacity 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js .gate.show { opacity: 1 }
+@media (max-width: 819.98px) {
+  .js .scene { height: calc(var(--scene-vh-phone) * 1vh) }
+}
 .scene-city {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; pointer-events: none;
   height: min(82vh, 62vw + 140px);

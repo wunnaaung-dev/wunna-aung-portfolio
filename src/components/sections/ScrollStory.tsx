@@ -11,13 +11,20 @@ const pv = (k: number) => ({ "--k": k }) as CSSProperties;
 /**
  * Total scroll the scene occupies, in vh: its own 100vh plus the pinned distance.
  * The only knob for "how long the city takes"; every stage below is a fraction of pin progress.
+ * Fed to scene.css as --scene-vh / --scene-vh-phone (the sticky pin's track height).
  */
 const SCENE_VH = 420;
 const SCENE_VH_PHONE = 320; // below 820px a long pin feels heavier on touch
-const sceneVH = () => (window.innerWidth < 820 ? SCENE_VH_PHONE : SCENE_VH);
 
-/** stage thresholds on pin progress p; p .52 → .80 is the hold (full city, nothing new) */
-const S2 = 0.16, S3 = 0.34, S4 = 0.52, FADE_FROM = 0.8;
+/** stage thresholds on pin progress p; after S4 the city holds until About's top starts the fade */
+const S2 = 0.16, S3 = 0.34, S4 = 0.52;
+
+/**
+ * The one fade rule: About's top (aw) drives it. #about.gate overlaps the scene's last viewport
+ * (margin-top: -100svh), so About cross-fades in over the dissolving city; never an empty screen.
+ */
+const FADE_AT = 110; // px: aw where the city is fully gone
+const SHOW_IN = 0.25, SHOW_OUT = 0.4; // .show hysteresis on fade
 
 function Windows({ list }: { list: D.Win[] }) {
   return (
@@ -351,6 +358,15 @@ export default function ScrollStory() {
       const scene = root.current;
       if (!scene || !motionOK()) return;
       const city = scene.querySelector(".scene-city");
+      const about = document.getElementById("about");
+      const sync = () => {
+        if (!about) return;
+        const aw = about.getBoundingClientRect().top;
+        const f = Math.min(1, Math.max(0, (aw - FADE_AT) / (0.8 * window.innerHeight)));
+        gsap.set(city, { opacity: 0.72 * f, yPercent: (1 - f) * -3, scale: 1.03 - 0.03 * f });
+        if (f <= SHOW_IN) about.classList.add("show");
+        else if (f >= SHOW_OUT) about.classList.remove("show");
+      };
       const stage = (n: number) => {
         for (let k = 1; k <= 4; k++) scene.classList.toggle(`s${k}`, k <= n);
       };
@@ -365,29 +381,32 @@ export default function ScrollStory() {
         onEnter: () => stage(Math.max(1, current())),
         onLeaveBack: () => stage(0),
       });
-      // stages 2–4 while pinned, then a film cut to black before About
+      // stages 2–4 while the sticky pin holds (CSS: .scene is SCENE_VH tall, .scene-pin sticks)
       ScrollTrigger.create({
         trigger: scene,
         start: "top top",
-        end: () => `+=${((sceneVH() - 100) / 100) * window.innerHeight}`,
-        invalidateOnRefresh: true,
-        pin: true,
-        anticipatePin: 1,
+        end: "bottom bottom",
         onUpdate: (self) => {
           const p = self.progress;
           n = p > S4 ? 4 : p > S3 ? 3 : p > S2 ? 2 : 1;
           stage(n);
-          // hand-off: the city dissolves from FADE_FROM to the end of the pin
-          const f = Math.min(1, Math.max(0, (1 - p) / (1 - FADE_FROM)));
-          gsap.set(city, { opacity: 0.72 * f, yPercent: (1 - f) * -3, scale: 1.03 - 0.03 * f });
+          sync();
         },
+        onRefresh: sync,
       });
+      return () => about?.classList.remove("show");
     },
     { scope: root },
   );
 
   return (
-    <section className="scene" id="scene" aria-label="Bangkok at night, built layer by layer" ref={root}>
+    <section
+      className="scene"
+      id="scene"
+      aria-label="Bangkok at night, built layer by layer"
+      ref={root}
+      style={{ "--scene-vh": SCENE_VH, "--scene-vh-phone": SCENE_VH_PHONE } as CSSProperties}
+    >
       <div className="scene-pin">
         <div className="scene-city" aria-hidden="true">
           <City />

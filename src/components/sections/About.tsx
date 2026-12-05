@@ -11,7 +11,7 @@ export default function About() {
   const g = about.glance;
 
   return (
-    <section className="sec" id="about" aria-labelledby="about-h" ref={root}>
+    <section className="sec gate" id="about" aria-labelledby="about-h" ref={root}>
       <div className="wrap">
         <ChapterSplash head={about} id="about-h" />
         <div className="ab">
