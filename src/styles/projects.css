@@ -100,7 +100,7 @@
 /* tabs: ink-bordered tiles */
 .pj-tabs { gap: 10px; padding: 2px 6px 8px 2px }
 .pj-tab {
-  all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 6px; padding: 14px 16px 15px;
+  all: unset; box-sizing: border-box; cursor: pointer; display: grid; align-content: center; gap: 6px; padding: 14px 16px 15px;
   flex: 0 0 calc((100% - 30px) / 4); min-width: 200px; scroll-snap-align: start;
   border: 3px solid var(--color-paper); background: var(--color-bg); color: var(--color-paper);
   box-shadow: 4px 4px 0 var(--color-deep); transition: transform 0.25s var(--ease), background 0.25s;
@@ -109,9 +109,8 @@
 .pj-tab:focus-visible { outline: 2px solid var(--color-ember); outline-offset: 3px }
 .pj-tab .n { font: 500 11px var(--font-mono); letter-spacing: 0.2em; color: var(--color-grey2) }
 .pj-tab .t { font: 400 19px/1.15 var(--font-title) }
-.pj-tab .s { font: 500 10px var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-grey) }
 .pj-tab[aria-selected="true"] { background: var(--color-paper); color: var(--color-bg); box-shadow: 4px 4px 0 var(--color-deep), inset 0 -4px 0 var(--color-ember) }
-.pj-tab[aria-selected="true"] .n, .pj-tab[aria-selected="true"] .s { color: var(--ink-soft) }
+.pj-tab[aria-selected="true"] .n { color: var(--ink-soft) }
 
 .pj-panel { margin-top: 18px; display: grid; gap: 18px }
 .pj-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 18px }

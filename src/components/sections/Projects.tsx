@@ -189,6 +189,7 @@ export default function Projects() {
                   aria-controls="pjPanel"
                   aria-selected={k === cur}
                   tabIndex={k === cur ? 0 : -1}
+                  aria-label={`Case ${x.no}, ${x.name}`}
                   ref={(el) => { tabRefs.current[k] = el; }}
                   onClick={(e) => {
                     if (drag.current.moved) { e.preventDefault(); return; }
@@ -197,7 +198,6 @@ export default function Projects() {
                 >
                   <span className="n">CASE {x.no}</span>
                   <span className="t">{x.name}</span>
-                  <span className="s">{x.status} · {x.shots.length} plates</span>
                 </button>
               ))}
             </div>
