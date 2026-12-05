@@ -86,3 +86,25 @@ test.describe("reduced motion", () => {
     }
   });
 });
+
+const chapters = [
+  ["about", "I", "The Engineer"],
+  ["skills", "II", "Tools of the Trade"],
+  ["projects", "III", "The Case Files"],
+  ["experience", "IV", "The Track Record"],
+  ["education", "V", "The Credentials"],
+  ["contact", "VI", "Send Word"],
+] as const;
+
+test("each section's only h2 is its chapter splash", async ({ page }) => {
+  await page.goto("/");
+  for (const [id, no, title] of chapters) {
+    const sec = page.locator(`section#${id}`);
+    const h2 = sec.getByRole("heading", { level: 2 });
+    await expect(h2).toHaveCount(1);
+    await expect(h2).toHaveAccessibleName(title);
+    expect(await h2.evaluate((e) => !!e.closest(".cp-splash"))).toBe(true);
+    await expect(sec).toHaveAccessibleName(title);
+    await expect(sec.locator(".ch-no")).toHaveText(`Chapter ${no}`);
+  }
+});

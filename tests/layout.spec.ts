@@ -51,7 +51,7 @@ test.describe("reduced motion", () => {
       const el = page.getByRole("heading", { level: 2, name: h });
       await el.scrollIntoViewIfNeeded();
       await expect(el).toBeVisible();
-      expect(await el.evaluate((e) => +getComputedStyle(e.closest(".sec-head, .ch-head")!).opacity)).toBe(1);
+      expect(await el.evaluate((e) => +getComputedStyle(e.closest(".cp-splash")!).opacity)).toBe(1);
     }
     expect(await page.locator(".pin-spacer").count()).toBe(0);
     expect(await page.locator(".tape").evaluate((e) => +getComputedStyle(e).opacity)).toBe(1);
