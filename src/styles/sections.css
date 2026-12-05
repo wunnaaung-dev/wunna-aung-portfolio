@@ -274,10 +274,10 @@
 .js .cc-side.in > *:nth-child(2) { transition-delay: 0.15s }
 .js .cc-side.in > *:nth-child(3) { transition-delay: 0.3s }
 .cc-resume {
-  display: flex; align-items: center; gap: 16px; padding: 16px 20px; background: var(--color-brass); color: var(--color-deep);
+  display: flex; align-items: center; gap: 16px; padding: 16px 20px; background: var(--color-ember); color: var(--color-deep);
   text-decoration: none; transition: background 0.4s, transform 0.4s var(--ease); min-height: 64px;
 }
-.cc-resume:hover { background: color-mix(in srgb, var(--color-brass) 85%, var(--color-paper)); transform: translateY(-2px) }
+.cc-resume:hover { background: color-mix(in srgb, var(--color-ember) 85%, var(--color-paper)); transform: translateY(-2px) }
 .cc-resume .ic { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--color-deep) 50%, transparent); font: 500 18px var(--font-mono); flex: none }
 .cc-resume b { display: block; font: 500 13px var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase }
 .cc-resume small { display: block; font: 400 12px var(--font-mono); letter-spacing: 0.08em; opacity: 0.75; margin-top: 4px }
@@ -305,7 +305,7 @@
 .foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 48px; flex-wrap: wrap; padding-block: 44px 28px }
 .foot-sign { display: grid; gap: 10px }
 .foot-sign .lbl { margin: 0; color: var(--color-grey) }
-.fin { font: italic 500 52px/1 var(--font-head); color: var(--color-brass); margin: 0 }
+.fin { display: block; height: 64px; width: auto }
 .foot-credits { display: grid; gap: 4px; text-align: right }
 .foot-credits p { margin: 0; color: var(--color-grey2); font-size: 14px }
 .foot-credits p:first-child { color: var(--color-paper) }
@@ -318,5 +318,5 @@
 @media (max-width: 640px) {
   .foot { flex-direction: column; align-items: flex-start; padding-block: 36px 24px }
   .foot-credits { text-align: left }
-  .fin { font-size: 44px }
+  .fin { height: 54px }
 }

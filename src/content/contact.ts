@@ -1,5 +1,5 @@
 /** Set to a PDF path in /public (e.g. "/Wunna-Aung-Resume.pdf") to enable the résumé download. */
-export const RESUME_URL = "";
+export const RESUME_URL = "/WunnaAungFullstackDeveloperResume.pdf";
 
 export const contact = {
   card: {
@@ -18,9 +18,8 @@ export const contact = {
 } as const;
 
 export const footer = {
-  fin: "Fin.",
-  reel: "End of reel · Yangon — Bangkok",
-  credits: ["Wunna Aung · Software Engineer · Yangon", "Set in Cormorant Garamond, DM Serif Display and IBM Plex."],
+  reel: "End of reel",
+  credits: ["Wunna Aung · Software Engineer · Yangon"],
   copyright: "© 2026 Wunna Aung",
   back: "Back to the opening ↑",
 } as const;
