@@ -197,11 +197,10 @@
 .cert dt { font: 400 22px var(--font-title); color: var(--color-paper) }
 .cert dd { margin: 0; font: 400 14px var(--font-mono); color: var(--color-grey2) }
 .cert .cert-v { justify-self: end; text-align: right }
-.cert-v a { display: inline-grid; gap: 4px; padding: 6px 0; min-height: 44px; align-content: center; color: var(--color-brass); text-decoration: none }
+.cert-v a { display: inline-grid; padding: 6px 0; min-height: 44px; align-content: center; color: var(--color-brass); text-decoration: none }
 .cert-v-t { font: 500 12px var(--font-mono); text-transform: uppercase; letter-spacing: 0.2em; text-decoration: underline 1px transparent; text-underline-offset: 4px; transition: text-decoration-color 0.2s }
 .cert-v a:hover .cert-v-t, .cert-v a:focus-visible .cert-v-t { text-decoration-color: var(--color-brass) }
 .cert-v a:focus-visible { outline: 1px solid var(--color-brass); outline-offset: 4px }
-.cert-v-s { font: 400 11px var(--font-mono); letter-spacing: 0.04em; color: var(--color-grey) }
 .js .cred .cred-stamp { opacity: 0; transform: scale(1.8) rotate(-16deg) }
 .js .cred.in .cred-stamp { opacity: 0.9; transform: rotate(-4deg); transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 0.55s, opacity 0.15s 0.55s }
 .js .cred .cred-hon { clip-path: inset(0 100% 0 0) }

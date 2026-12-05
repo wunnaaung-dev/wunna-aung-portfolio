@@ -48,7 +48,7 @@ export type Certificate = {
   detail: string;
   /** public verification page for the certificate */
   verifyUrl: string;
-  /** where the certificate is verified, shown as "via …" */
+  /** where the certificate is verified (named in verifyLabel; not shown on the page) */
   verifySource: string;
   /** accessible name for the verify link */
   verifyLabel: string;
