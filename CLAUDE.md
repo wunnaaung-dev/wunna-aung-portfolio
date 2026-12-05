@@ -151,6 +151,10 @@ Claude Code does not auto-load them: read the relevant `.agents/skills/<name>/SK
    - `theme/evidence-board` — Peaky: case-file board, red thread linking skills ↔ projects ↔ companies,
      CLOSED stamps. BKK: board pinned over a Bangkok BTS route map. Motion (`layoutId`) + SVG paths;
      list fallback on phones.
+   - `theme/comic-lite` — restrained noir comic layout: ink-bordered panels on a 12-col grid, halftone, caption
+     boxes, wine stamps, ember as the only spot colour (no pop-comic tropes). Hero = comic cover, case files =
+     three panels (problem → what I did → result). Motion is only the panel clip-path wipe (0.5s, 80ms stagger)
+     plus the caption drop; this replaces the locked hero entrance on this branch only. Port 3004.
 3. Branches change the **experience layer** (motion, interaction, rendering) — not content, tokens or fonts.
    Good pieces may be cherry-picked across branches.
 
@@ -174,7 +178,7 @@ pnpm exec playwright test tests/hero.spec.ts          # one spec file
 pnpm exec playwright test -g "no horizontal scroll"   # tests matching a title
 ```
 
-Worktree branches run side by side: `pnpm dev -p 3001` (directors-cut), `3002` (rain-on-glass), `3003` (evidence-board).
+Worktree branches run side by side: `pnpm dev -p 3001` (directors-cut), `3002` (rain-on-glass), `3003` (evidence-board), `3004` (comic-lite).
 
 ## 10. Working style
 

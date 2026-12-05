@@ -1,0 +1,90 @@
+/* ---------- comic-lite primitives (restrained noir comic) ----------
+   Ink borders, halftone, caption boxes, one ember spot colour. Token colours only. */
+
+/* page of panels */
+.cgrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 14px;
+  padding: 14px;
+  background: var(--color-deep);
+}
+
+/* panel */
+.cp {
+  position: relative;
+  overflow: hidden;
+  grid-column: var(--c, auto);
+  grid-row: var(--r, auto);
+  border: 3px solid var(--color-paper);
+  background: var(--color-panel);
+  color: var(--color-paper);
+  padding: clamp(18px, 2.2vw, 30px);
+}
+.cp-bg { background: var(--color-bg) }
+.cp-paper { background: var(--color-paper); color: var(--color-bg) }
+.cp-paper .lbl { color: var(--ink-soft) }
+
+/* layering: fill art (1) < overlays (2) < content (3) */
+.cp > * { position: relative; z-index: 3 }
+.cp > .cp-fill { position: absolute; inset: 0; z-index: 1 }
+.cp::before, .cp::after { position: absolute; inset: 0; z-index: 2; pointer-events: none }
+.cp-rain::before {
+  content: "";
+  background: repeating-linear-gradient(103deg,
+    color-mix(in srgb, var(--color-grey2) 13%, transparent) 0 1px,
+    transparent 1px 9px);
+}
+.cp-ht::after {
+  content: "";
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-paper) 12%, transparent) 1px, transparent 1.5px) 0 0 / 6px 6px;
+}
+.cp-paper.cp-ht::after {
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--color-bg) 12%, transparent) 1px, transparent 1.5px);
+}
+
+/* caption box */
+.cap {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 18px;
+  padding: 6px 10px 5px;
+  background: var(--color-paper);
+  color: var(--color-bg);
+  border: 2px solid var(--color-deep);
+  box-shadow: 4px 4px 0 var(--color-deep);
+  font: 500 12px/1.4 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.cap b { font-weight: 500; color: var(--color-wine) }
+
+/* stamp */
+.stamp {
+  display: inline-block;
+  width: fit-content;
+  transform: rotate(-6deg);
+  background: var(--color-wine);
+  color: var(--color-paper);
+  border: 4px double var(--color-paper);
+  box-shadow: 0 0 0 2px var(--color-wine);
+  font: 400 20px/1 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 9px 14px 7px;
+  white-space: nowrap;
+}
+.stamp-lg { font-size: clamp(28px, 3.2vw, 44px); padding: 14px 22px 10px; border-width: 6px }
+
+/* phone: one panel per row, reading order = DOM order */
+@media (max-width: 819.98px) {
+  .cgrid { gap: 12px; padding: 12px }
+  .cgrid > .cp { grid-column: 1 / -1; grid-row: auto }
+}
+
+/* entrance start states: motion + JS only (reduced motion never gets html.js) */
+@media (prefers-reduced-motion: no-preference) {
+  .js .cgrid > .cp { clip-path: inset(0 100% 0 0) }
+  .js .cgrid > .cp .cap { opacity: 0; transform: translateY(-6px) }
+}
