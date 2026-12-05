@@ -49,7 +49,7 @@ export default function Contact() {
                   <code ref={mail}>{contact.email}</code>
                 </p>
               </div>
-              <span className="seal" aria-hidden="true">W</span>
+              <span className="seal" aria-hidden="true" />
             </article>
           </div>
 

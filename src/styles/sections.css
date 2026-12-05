@@ -252,10 +252,16 @@
 .seal {
   position: absolute; right: clamp(14px, 4%, 34px); bottom: -18px; width: 74px; height: 74px;
   border-radius: 47% 53% 50% 48% / 52% 46% 54% 48%; display: grid; place-items: center;
-  font: 600 30px/1 var(--font-head); color: var(--seal-letter);
   background: radial-gradient(circle at 35% 30%, var(--seal-hi), var(--color-ember) 45%, var(--seal-lo) 100%);
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 0 0 6px rgba(0, 0, 0, 0.14), inset 0 2px 3px color-mix(in srgb, var(--seal-letter) 18%, transparent);
   transform: rotate(-12deg);
+}
+/* the flaming-W signet, pressed into the wax in the seal's ivory */
+.seal::before {
+  content: ""; width: 72%; aspect-ratio: 1155 / 906; background: var(--seal-letter); opacity: 0.92;
+  -webkit-mask: url(/logo-w-transparent.webp) center / contain no-repeat;
+  mask: url(/logo-w-transparent.webp) center / contain no-repeat;
+  filter: drop-shadow(0 1px 0 color-mix(in srgb, var(--seal-lo) 70%, transparent));
 }
 .js .rv .cc { transform: rotate(-6deg) translateY(30px) }
 .js .rv.in .cc { transform: rotate(-1.6deg) }
@@ -287,7 +293,7 @@
 @media (max-width: 560px) {
   .cc { aspect-ratio: auto; min-height: 250px }
   .cc-in { padding-top: 44px }
-  .seal { width: 60px; height: 60px; font-size: 24px; bottom: -14px }
+  .seal { width: 60px; height: 60px; bottom: -14px }
 }
 
 /* ---------- footer ---------- */
