@@ -108,10 +108,6 @@ body::after {
 }
 .links a:hover, .links a[aria-current="true"] { color: var(--color-paper) }
 .links a:hover::after, .links a[aria-current="true"]::after { transform: scaleX(1) }
-.menu {
-  display: none; background: none; border: 1px solid var(--line); color: var(--color-paper);
-  font: 500 11px/1 var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase; padding: 0 14px; height: 40px; cursor: pointer;
-}
 
 .nav-clock {
   display: none; align-items: center; gap: 8px; margin: 0 auto 0 6px; padding-left: 22px;
@@ -133,10 +129,8 @@ time.ygn-time .c { animation: tick 2s steps(1) infinite }
     background: var(--color-deep); border-bottom: 1px solid var(--line); padding: 8px max(5vw, 20px) 16px;
     max-height: calc(100svh - 70px); overflow-y: auto;
   }
-  .links.open { display: flex }
   .links a { padding: 15px 0; font-size: 13px; border-left: 0 !important; border-top: 1px solid var(--hair) }
   .links a::after { left: 0; right: auto; width: 40px }
-  .menu { display: block }
   .nav-in { gap: 12px }
 }
 @media (max-width: 560px) {

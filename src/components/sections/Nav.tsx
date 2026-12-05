@@ -7,7 +7,6 @@ import { sections, type SectionId } from "@/content/nav";
 import NavClock from "@/components/ui/NavClock";
 
 export default function Nav() {
-  const [open, setOpen] = useState(false);
   const [active, setActive] = useState<SectionId>("hero");
 
   useEffect(() => {
@@ -35,16 +34,13 @@ export default function Nav() {
           <span>Nº 1999</span>
           <NavClock />
         </div>
-        <nav className={`links${open ? " open" : ""}`} id="links" aria-label="Sections" onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
+        <nav className="links" aria-label="Sections">
           {sections.map(({ id, label }) => (
             <a key={id} href={`#${id}`} aria-current={active === id ? "true" : undefined}>
               {label}
             </a>
           ))}
         </nav>
-        <button type="button" className="menu" aria-expanded={open} aria-controls="links" onClick={() => setOpen((o) => !o)}>
-          Index
-        </button>
       </div>
     </header>
   );
