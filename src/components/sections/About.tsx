@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { about } from "@/content/about";
-import { SectionHead } from "@/components/ui/SectionHead";
+import { ChapterSplash } from "@/components/comic/ChapterSplash";
 import { useReveal } from "@/components/motion/useReveal";
 
 export default function About() {
@@ -13,17 +13,15 @@ export default function About() {
   return (
     <section className="sec" id="about" aria-labelledby="about-h" ref={root}>
       <div className="wrap">
+        <ChapterSplash head={about} id="about-h" />
         <div className="ab">
-          <SectionHead eyebrow={about.eyebrow} title={about.title} id="about-h" className="ab-head" draw={false}
-            after={
-              <p className="ab-deg">
-                <span className="ab-rule" aria-hidden="true" />
-                <span>{about.degree}</span>
-              </p>
-            }
-          >
-            <span className="ab-sub">{about.sub}</span>
-          </SectionHead>
+          <div className="ab-head rv">
+            <p className="ab-sub">{about.sub}</p>
+            <p className="ab-deg">
+              <span className="ab-rule" aria-hidden="true" />
+              <span>{about.degree}</span>
+            </p>
+          </div>
           <div className="bio ab-bio rv">
             <p className="lede">{about.lede}</p>
             {about.paragraphs.map((p) => (

@@ -12,7 +12,7 @@
   gap: clamp(36px, 4.5vw, 64px) clamp(40px, 6vw, 96px); align-items: start;
 }
 .ab-head { grid-area: head; display: block; margin: 0 }
-.ab-head h2 { font-size: clamp(52px, 6vw, 92px) }
+.ab-head .ab-sub { margin: 0; font-size: clamp(21px, 2.4vw, 37px) }
 .ab-sub { display: block; font: italic 500 0.4em/1.15 var(--font-head); color: var(--color-grey2); margin-top: 0.3em; letter-spacing: 0; text-transform: none }
 .ab-deg { display: flex; gap: 14px; align-items: baseline; margin: 26px 0 0; font: 400 12.5px/1.7 var(--font-mono); letter-spacing: 0.04em; color: var(--color-grey2); max-width: 46ch }
 .ab-rule { flex: 0 0 28px; height: 1px; background: var(--color-brass); transform: translateY(-4px) }

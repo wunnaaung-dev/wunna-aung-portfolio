@@ -6,6 +6,7 @@ import { cases, projectsHead } from "@/content/projects";
 import { Panel } from "@/components/comic/Panel";
 import { PanelGrid } from "@/components/comic/PanelGrid";
 import { Caption } from "@/components/comic/Caption";
+import { ChapterSplash } from "@/components/comic/ChapterSplash";
 import { Stamp } from "@/components/comic/Stamp";
 import { useComicReveal } from "@/components/motion/useComicReveal";
 import { scrollToEl } from "@/components/motion/SmoothScroll";
@@ -149,16 +150,7 @@ export default function Projects() {
   return (
     <section className="sec" id="projects" aria-labelledby="projects-h" ref={root}>
       <div className="wrap">
-        <header className="ch-head">
-          <Caption as="h2" className="cap-head" id="projects-h">
-            <span className="cap-eb">{projectsHead.eyebrow}</span>
-            <span className="cap-t">
-              {projectsHead.title.before}
-              <em>{projectsHead.title.em}</em>
-              {projectsHead.title.after}
-            </span>
-          </Caption>
-        </header>
+        <ChapterSplash head={projectsHead} id="projects-h" />
 
         <div className="pj">
           <div className="pj-bar">
