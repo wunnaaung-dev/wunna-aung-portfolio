@@ -22,7 +22,7 @@ test("hero text readable by ~1.3s", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1, name: "Wunna Aung" })).toBeVisible();
   await page.waitForTimeout(1400);
   const op = await page.evaluate(() =>
-    [".ltr", ".cta", ".sub2", ".billing dd"].map((s) => {
+    [".cover-grid > .cp", ".cta", ".logline", ".billing dd", ".cover-grid .cap"].map((s) => {
       const els = [...document.querySelectorAll(s)];
       return Math.min(...els.map((e) => +getComputedStyle(e).opacity));
     }),
@@ -51,7 +51,7 @@ test.describe("reduced motion", () => {
       const el = page.getByRole("heading", { level: 2, name: h });
       await el.scrollIntoViewIfNeeded();
       await expect(el).toBeVisible();
-      expect(await el.evaluate((e) => +getComputedStyle(e.closest(".sec-head")!).opacity)).toBe(1);
+      expect(await el.evaluate((e) => +getComputedStyle(e.closest(".sec-head, .ch-head")!).opacity)).toBe(1);
     }
     expect(await page.locator(".pin-spacer").count()).toBe(0);
     expect(await page.locator(".tape").evaluate((e) => +getComputedStyle(e).opacity)).toBe(1);
