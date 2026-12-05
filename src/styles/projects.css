@@ -135,11 +135,6 @@
 .g-thumb { border: 2px solid var(--line) }
 .g-thumb[aria-pressed="true"] { border-color: var(--color-ember) }
 
-/* status beside the case title: ember dot unless the case is live (in production) */
-.pj-status { display: inline-flex; align-items: center; gap: 8px; color: var(--color-grey2); white-space: nowrap }
-.pj-status i { width: 7px; height: 7px; border-radius: 50%; background: var(--color-ember) }
-.pj-status.live i { background: var(--color-paper) }
-
 /* 2 · the outcome closes "What I did" */
 .pj-p2 > .res { font: 500 clamp(19px, 1.6vw, 22px)/1.4 var(--font-head); font-style: italic; color: var(--color-paper) }
 .pj-p2 .visit { color: var(--color-brass); font: 500 12px var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase }

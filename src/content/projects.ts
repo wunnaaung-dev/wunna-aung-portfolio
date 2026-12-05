@@ -6,6 +6,7 @@ export type CaseFile = {
   letter: string;
   name: string;
   year: string;
+  /** kept as data; not shown anywhere in the UI */
   status: string;
   role: string;
   context: string;
@@ -17,9 +18,6 @@ export type CaseFile = {
   link?: string;
   shots: Shot[];
 };
-
-/** the only status that means the case is live; every other status (Demo, Partner build, Paused) is not shipped */
-export const LIVE = "In production";
 
 export const cases: CaseFile[] = [
   {

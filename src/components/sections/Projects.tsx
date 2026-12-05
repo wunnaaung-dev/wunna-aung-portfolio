@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { cases, LIVE } from "@/content/projects";
+import { cases } from "@/content/projects";
 import { Panel } from "@/components/comic/Panel";
 import { PanelGrid } from "@/components/comic/PanelGrid";
 import { Caption } from "@/components/comic/Caption";
@@ -216,11 +216,6 @@ export default function Projects() {
             <header className="pj-title">
               <span className="lbl cf">Case File No. {c.no}</span>
               <h3>{c.name}</h3>
-              <span className={`lbl pj-status${c.status === LIVE ? " live" : ""}`}>
-                <i aria-hidden="true" />
-                <span className="sr-only">Status: </span>
-                {c.status}
-              </span>
             </header>
 
             <PanelGrid className="pj-grid">
