@@ -5,6 +5,26 @@ import { gsap, ScrollTrigger, useGSAP, motionOK } from "@/lib/gsap";
 import * as D from "./scene-data";
 
 const iv = (k: number, n: number) => ({ "--i": (k / (n - 1)).toFixed(3) }) as CSSProperties;
+/** pillars stagger by their raw index (90ms each, scene.css) */
+const pv = (k: number) => ({ "--k": k }) as CSSProperties;
+
+/**
+ * Total scroll the scene occupies, in vh: its own 100vh plus the pinned distance.
+ * The only knob for "how long the city takes"; every stage below is a fraction of pin progress.
+ * Fed to scene.css as --scene-vh / --scene-vh-phone (the sticky pin's track height).
+ */
+const SCENE_VH = 420;
+const SCENE_VH_PHONE = 320; // below 820px a long pin feels heavier on touch
+
+/** stage thresholds on pin progress p; after S4 the city holds until About's top starts the fade */
+const S2 = 0.16, S3 = 0.34, S4 = 0.52;
+
+/**
+ * The one fade rule: About's top (aw) drives it. #about.gate overlaps the scene's last viewport
+ * (margin-top: -100svh), so About cross-fades in over the dissolving city; never an empty screen.
+ */
+const FADE_AT = 110; // px: aw where the city is fully gone
+const SHOW_IN = 0.25, SHOW_OUT = 0.4; // .show hysteresis on fade
 
 function Windows({ list }: { list: D.Win[] }) {
   return (
@@ -272,7 +292,7 @@ function City() {
         <path d="M0 238.5H1440" className="beam-edge" />
         <g className="pillar">
           {D.farPillars.map((x, k) => (
-            <rect key={x} x={x} y={246} width={6} height={60} style={iv(k, 7)} />
+            <rect key={x} x={x} y={246} width={6} height={60} style={pv(k)} />
           ))}
         </g>
         <g transform="translate(0 54.5) scale(.62)">
@@ -311,7 +331,7 @@ function City() {
         </g>
         <g className="pillar">
           {D.nearPillars.map((x, k) => (
-            <path key={x} d={`M${x} 308H${x + 28}L${x + 20} 316V428H${x + 8}V316Z`} style={iv(k, 10)} />
+            <path key={x} d={`M${x} 308H${x + 28}L${x + 20} 316V428H${x + 8}V316Z`} style={pv(k)} />
           ))}
         </g>
         <g transform="translate(0 464) scale(1.4)" className="lane-e">
@@ -338,6 +358,15 @@ export default function ScrollStory() {
       const scene = root.current;
       if (!scene || !motionOK()) return;
       const city = scene.querySelector(".scene-city");
+      const about = document.getElementById("about");
+      const sync = () => {
+        if (!about) return;
+        const aw = about.getBoundingClientRect().top;
+        const f = Math.min(1, Math.max(0, (aw - FADE_AT) / (0.8 * window.innerHeight)));
+        gsap.set(city, { opacity: 0.72 * f, yPercent: (1 - f) * -3, scale: 1.03 - 0.03 * f });
+        if (f <= SHOW_IN) about.classList.add("show");
+        else if (f >= SHOW_OUT) about.classList.remove("show");
+      };
       const stage = (n: number) => {
         for (let k = 1; k <= 4; k++) scene.classList.toggle(`s${k}`, k <= n);
       };
@@ -352,27 +381,32 @@ export default function ScrollStory() {
         onEnter: () => stage(Math.max(1, current())),
         onLeaveBack: () => stage(0),
       });
-      // stages 2–4 while pinned, then a film cut to black before About
+      // stages 2–4 while the sticky pin holds (CSS: .scene is SCENE_VH tall, .scene-pin sticks)
       ScrollTrigger.create({
         trigger: scene,
         start: "top top",
-        end: "+=180%",
-        pin: true,
-        anticipatePin: 1,
+        end: "bottom bottom",
         onUpdate: (self) => {
           const p = self.progress;
-          n = p > 0.47 ? 4 : p > 0.3 ? 3 : p > 0.13 ? 2 : 1;
+          n = p > S4 ? 4 : p > S3 ? 3 : p > S2 ? 2 : 1;
           stage(n);
-          const f = Math.min(1, Math.max(0, (1 - p) / 0.22));
-          gsap.set(city, { opacity: 0.72 * f, yPercent: (1 - f) * -3, scale: 1.03 - 0.03 * f });
+          sync();
         },
+        onRefresh: sync,
       });
+      return () => about?.classList.remove("show");
     },
     { scope: root },
   );
 
   return (
-    <section className="scene" id="scene" aria-label="Bangkok at night, built layer by layer" ref={root}>
+    <section
+      className="scene"
+      id="scene"
+      aria-label="Bangkok at night, built layer by layer"
+      ref={root}
+      style={{ "--scene-vh": SCENE_VH, "--scene-vh-phone": SCENE_VH_PHONE } as CSSProperties}
+    >
       <div className="scene-pin">
         <div className="scene-city" aria-hidden="true">
           <City />

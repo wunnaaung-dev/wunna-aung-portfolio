@@ -1,7 +1,5 @@
 export type SkillLayer = { no: string; title: string; caption: string; stack: string[] };
 
-export const skillsHead = { eyebrow: "§ II · Skills", title: { before: "Tools of the ", em: "Trade", after: "" } };
-
 export const skills: SkillLayer[] = [
   { no: "01", title: "Frontend & UI", caption: "Interfaces and components", stack: ["React", "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "React Flow"] },
   { no: "02", title: "Client State & Realtime", caption: "Data fetching, forms, live updates", stack: ["REST APIs", "React Query", "React Hook Form", "Zod", "WebSocket / Socket.io"] },

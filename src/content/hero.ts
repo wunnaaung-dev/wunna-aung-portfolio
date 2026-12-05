@@ -22,6 +22,8 @@ export const hero = {
     alt: "Wunna Aung, half-lit portrait at a rain-streaked window over the Bangkok skyline at night",
   },
   plate: "Plate I · Bangkok, night",
+  /** caption on the comic cover's BTS panel (theme/comic-lite) */
+  btsCaption: "Interface, API, database · same hands", // nbsp keeps "·" off the start of a line
 } as const;
 
 /** Telegraph tape — wording locked by docs/global-decision.md §11c. */

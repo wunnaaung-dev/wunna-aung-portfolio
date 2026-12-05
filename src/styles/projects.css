@@ -1,4 +1,4 @@
-/* ---------- projects: case file cabinet ---------- */
+/* ---------- projects: case files as comic panels (theme/comic-lite) ---------- */
 .pj-bar { display: flex; justify-content: flex-end; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 22px }
 .pj-nav { display: flex; align-items: center; gap: 10px }
 .pj-nav-b {
@@ -23,30 +23,6 @@
 .pj-tabs.can-drag { cursor: grab }
 .pj-tabs.dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto }
 .pj-tabs.dragging .pj-tab { pointer-events: none }
-.pj-tab {
-  all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 6px; padding: 16px 18px 18px;
-  flex: 0 0 calc((100% - 24px) / 5); min-width: 210px; scroll-snap-align: start;
-  border: 1px solid var(--hair); border-bottom: 0; background: color-mix(in srgb, var(--color-deep) 60%, transparent);
-  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
-  transition: background 0.4s, opacity 0.4s, transform 0.4s var(--ease);
-}
-.pj-tab:hover { background: color-mix(in srgb, var(--color-panel) 70%, var(--color-slate)); transform: translateY(-3px) }
-.pj-tab:focus-visible { outline: 1px solid var(--color-brass); outline-offset: -4px }
-.pj-tab .n { font: 500 11px var(--font-mono); letter-spacing: 0.2em; color: var(--color-grey) }
-.pj-tab .t { font: 400 19px/1.15 var(--font-title); color: var(--color-grey2) }
-.pj-tab .s { font: 500 10px var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--color-grey) }
-.pj-tab[aria-selected="true"] { background: var(--color-panel); border-color: var(--line); transform: none; box-shadow: inset 0 2px 0 var(--color-ember) }
-.pj-tab[aria-selected="true"] .t { color: var(--color-paper) }
-.pj-tab[aria-selected="true"] .n { color: var(--color-brass) }
-
-.pj-panel {
-  position: relative; border: 1px solid var(--line); background: var(--color-panel); padding: clamp(22px, 3.2vw, 44px);
-  display: grid; grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); gap: clamp(28px, 4vw, 64px); margin-top: -1px;
-}
-.pj-panel.show > * { animation: up 0.7s var(--ease) both }
-.pj-panel.show > *:nth-child(2) { animation-delay: 0.08s }
-.pj-panel.show > *:nth-child(3) { animation-delay: 0.16s }
-
 /* evidence (gallery) */
 .ev-frame { position: relative; border: 1px solid var(--line); padding: 10px; background: var(--color-deep) }
 .ev-frame::before, .ev-frame::after { content: ""; position: absolute; width: 16px; height: 16px; border: 1px solid var(--color-brass); pointer-events: none }
@@ -72,7 +48,7 @@
   background: color-mix(in srgb, var(--color-deep) 78%, transparent); border: 1px solid var(--line); color: var(--color-paper); pointer-events: none;
 }
 .g-cap { display: flex; gap: 12px; align-items: baseline; margin: 14px 0 16px; color: var(--color-grey2); font-size: 14px }
-.g-cap b { font: 500 11px var(--font-mono); letter-spacing: 0.2em; color: var(--color-brass); white-space: nowrap }
+.g-cap b { flex: none; font: 500 11px var(--font-mono); letter-spacing: 0.2em; color: var(--color-brass); white-space: nowrap }
 .g-thumbs { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory }
 .g-thumb {
   all: unset; box-sizing: border-box; flex: 0 0 120px; aspect-ratio: 16 / 10; cursor: pointer; border: 1px solid var(--hair);
@@ -82,42 +58,6 @@
 .g-thumb[aria-pressed="true"] { opacity: 1; border-color: var(--color-ember) }
 .g-thumb:focus-visible { outline: 1px solid var(--color-brass); outline-offset: 2px }
 .g-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top }
-
-/* file */
-.file { display: grid; gap: 26px; align-content: start }
-.f-head { display: flex; align-items: center; justify-content: space-between; gap: 12px }
-.cf { color: var(--color-brass); white-space: nowrap }
-.pj-panel .file h3 { font: 400 clamp(38px, 3.9vw, 56px)/1 var(--font-display); margin: 0; letter-spacing: 0; text-transform: uppercase }
-.f-story { display: grid; gap: 26px; padding-top: 24px; margin-top: 4px; border-top: 1px solid var(--line) }
-.part { display: grid; gap: 8px }
-.part h4 { display: flex; align-items: center; gap: 12px; margin: 0; color: var(--color-brass) }
-.part h4::before { content: ""; width: 18px; height: 1px; background: var(--color-brass) }
-.part h4 .pn { color: var(--color-ember); margin-right: -2px }
-.part p, .part ul { margin: 0; color: color-mix(in srgb, var(--color-paper) 88%, var(--color-grey)) }
-.part li { margin: 4px 0 }
-.part .craft li { margin: 0 }
-.part .res { display: flex; gap: 12px; align-items: baseline; padding-top: 4px; color: var(--color-paper) }
-.part .res .lbl { color: var(--color-ember); flex: none }
-.pj-panel.show .f-story .part { animation: up 0.55s var(--ease) both }
-.pj-panel.show .f-story .part:nth-child(2) { animation-delay: 0.1s }
-.pj-panel.show .f-story .part:nth-child(3) { animation-delay: 0.2s }
-
-.pj-step { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 16px; padding-top: 20px; border-top: 1px solid var(--hair) }
-.pj-step button { all: unset; cursor: pointer; display: grid; gap: 4px; padding: 6px 0; min-height: 44px }
-.pj-step button:last-child { text-align: right }
-.pj-step button .lbl { color: var(--color-grey) }
-.pj-step button .t { font: 400 20px var(--font-title); color: var(--color-paper); transition: color 0.3s }
-.pj-step button:hover .t { color: var(--color-brass) }
-.pj-step button:focus-visible { outline: 1px solid var(--color-brass); outline-offset: 4px }
-
-/* entrance */
-.js .pj .pj-tab { opacity: 0; transform: translateY(22px) }
-.js .pj.in .pj-tab { opacity: 1; transform: none; transition: opacity 0.5s ease-out, transform 0.6s var(--ease), background 0.4s }
-.js .pj.in .pj-tab:nth-child(2) { transition-delay: 0.08s, 0.08s, 0s }
-.js .pj.in .pj-tab:nth-child(3) { transition-delay: 0.16s, 0.16s, 0s }
-.js .pj.in .pj-tab:nth-child(4) { transition-delay: 0.24s, 0.24s, 0s }
-.js .pj .pj-panel { clip-path: inset(0 0 100% 0) }
-.js .pj.in .pj-panel { clip-path: inset(0 0 0 0); transition: clip-path 1s cubic-bezier(0.7, 0, 0.2, 1) 0.35s }
 
 /* lightbox */
 .lb {
@@ -135,10 +75,8 @@
 .lb-img img { max-width: 100%; max-height: 78svh; width: auto; height: auto; object-fit: contain; border: 1px solid var(--line) }
 .lb-cap { text-align: center; color: var(--color-grey2); margin: 0 }
 
-@media (max-width: 1080px) { .pj-tab { padding: 14px 14px 16px } .pj-tab .t { font-size: 17px } }
 @media (max-width: 860px) {
   .pj-tabs .pj-tab { flex: 0 0 190px; min-width: 0 }
-  .pj-panel { grid-template-columns: minmax(0, 1fr) }
   .g-arrow { opacity: 1; width: 40px; height: 40px }
   .g-arrow.prev { left: 14px }
   .g-arrow.next { right: 14px }
@@ -151,4 +89,60 @@
   .lb-nav { display: none }
 }
 @media (max-width: 560px) { .g-thumb { flex-basis: 96px } .pj-step button .t { font-size: 17px } }
-@media (prefers-reduced-motion: reduce) { .pj-panel.show > *, .pj-panel.show .f-story .part, .lb { animation: none } }
+@media (prefers-reduced-motion: reduce) { .lb { animation: none } }
+
+/* ---------- comic layer ---------- */
+
+/* tabs: ink-bordered tiles */
+.pj-tabs { gap: 10px; padding: 2px 6px 8px 2px }
+.pj-tab {
+  all: unset; box-sizing: border-box; cursor: pointer; display: grid; align-content: center; gap: 6px; padding: 14px 16px 15px;
+  flex: 0 0 calc((100% - 30px) / 4); min-width: 200px; scroll-snap-align: start;
+  border: 3px solid var(--color-paper); background: var(--color-bg); color: var(--color-paper);
+  box-shadow: 4px 4px 0 var(--color-deep); transition: transform 0.25s var(--ease), background 0.25s;
+}
+.pj-tab:hover { transform: translate(-2px, -2px) }
+.pj-tab:focus-visible { outline: 2px solid var(--color-ember); outline-offset: 3px }
+.pj-tab .n { font: 500 11px var(--font-mono); letter-spacing: 0.2em; color: var(--color-grey2) }
+.pj-tab .t { font: 400 19px/1.15 var(--font-title) }
+.pj-tab[aria-selected="true"] { background: var(--color-paper); color: var(--color-bg); box-shadow: 4px 4px 0 var(--color-deep), inset 0 -4px 0 var(--color-ember) }
+.pj-tab[aria-selected="true"] .n { color: var(--ink-soft) }
+
+.pj-panel { margin-top: 18px; display: grid; gap: 18px }
+.pj-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 18px }
+.pj-title .cf { color: var(--color-brass) }
+.pj-title h3 { margin: 0; font: 400 clamp(38px, 3.9vw, 56px)/1 var(--font-display); text-transform: uppercase }
+
+.pj-grid .cp { display: flex; flex-direction: column; gap: 14px }
+.pj-grid .cp > .cap { margin-bottom: 4px }
+.pj-grid p, .pj-grid ul { margin: 0 }
+.pj-grid .lede { font: 500 clamp(19px, 1.6vw, 22px)/1.45 var(--font-head); font-style: italic; color: var(--color-paper) }
+.pj-p1 p:not(.lede), .pj-p2 > p, .pj-p2 li { color: color-mix(in srgb, var(--color-paper) 88%, var(--color-grey)) }
+.pj-p2 li { margin: 4px 0 }
+.pj-p2 .g { margin-top: 8px }
+.ev-frame { border: 3px solid var(--color-paper); padding: 0; background: var(--color-deep) }
+.ev-frame::before, .ev-frame::after { content: none }
+.ev-in img { filter: grayscale(0.35) contrast(1.06) }
+.ev-clip::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-paper) 10%, transparent) 1px, transparent 1.5px) 0 0 / 6px 6px;
+}
+.g-arrow, .g-badge { border: 2px solid var(--color-paper); background: var(--color-deep) }
+.g-thumb { border: 2px solid var(--line) }
+.g-thumb[aria-pressed="true"] { border-color: var(--color-ember) }
+
+/* 2 · the outcome closes "What I did" */
+.pj-p2 > .res { font: 500 clamp(19px, 1.6vw, 22px)/1.4 var(--font-head); font-style: italic; color: var(--color-paper) }
+.pj-p2 .visit { color: var(--color-brass); font: 500 12px var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase }
+
+/* 3 · tech stack: tags only, centred in the leftover height when the row is taller */
+.pj-p3 .craft { gap: 10px; margin-block: auto; align-content: flex-start }
+.pj-p3 .craft li { color: var(--color-bg); border: 2px solid var(--color-bg); background: var(--color-paper) }
+
+.pj-step { display: flex; justify-content: space-between; gap: 16px; padding-top: 18px; border-top: 3px solid var(--color-paper) }
+.pj-step button { all: unset; cursor: pointer; display: grid; gap: 4px; padding: 6px 0; min-height: 44px }
+.pj-step button:last-child { text-align: right }
+.pj-step button .lbl { color: var(--color-grey) }
+.pj-step button .t { font: 400 20px var(--font-title); color: var(--color-paper); transition: color 0.3s }
+.pj-step button:hover .t { color: var(--color-brass) }
+.pj-step button:focus-visible { outline: 2px solid var(--color-ember); outline-offset: 4px }

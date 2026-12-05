@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef, type CSSProperties } from "react";
-import { skills, skillsHead, skillsFoot, skillsNote } from "@/content/skills";
-import { SectionHead } from "@/components/ui/SectionHead";
+import { skills, skillsFoot, skillsNote } from "@/content/skills";
+import { ChapterSplash } from "@/components/comic/ChapterSplash";
 import { useReveal } from "@/components/motion/useReveal";
 
 export default function Skills() {
@@ -12,7 +12,7 @@ export default function Skills() {
   return (
     <section className="sec" id="skills" aria-labelledby="skills-h" ref={root}>
       <div className="wrap">
-        <SectionHead eyebrow={skillsHead.eyebrow} title={skillsHead.title} id="skills-h" />
+        <ChapterSplash section="skills" />
         <div className="tally rv">
           <div className="tl-head lbl" aria-hidden="true">
             <span>No.</span>

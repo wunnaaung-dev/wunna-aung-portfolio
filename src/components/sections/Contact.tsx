@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { contact, contactHead, RESUME_URL } from "@/content/contact";
-import { SectionHead } from "@/components/ui/SectionHead";
+import { contact, RESUME_URL } from "@/content/contact";
+import { ChapterSplash } from "@/components/comic/ChapterSplash";
 import { useReveal } from "@/components/motion/useReveal";
 
 export default function Contact() {
@@ -30,7 +30,7 @@ export default function Contact() {
   return (
     <section className="sec" id="contact" aria-labelledby="contact-h" ref={root}>
       <div className="wrap">
-        <SectionHead eyebrow={contactHead.eyebrow} title={contactHead.title} id="contact-h" />
+        <ChapterSplash section="contact" />
         <div className="cc-grid">
           <div className="cc-wrap rv">
             <article className="cc" aria-label="Calling card">

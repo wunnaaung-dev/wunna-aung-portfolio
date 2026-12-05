@@ -2,8 +2,8 @@
 
 import { useRef } from "react";
 import { ScrollTrigger, useGSAP, motionOK } from "@/lib/gsap";
-import { experience, experienceHead } from "@/content/experience";
-import { SectionHead } from "@/components/ui/SectionHead";
+import { experience } from "@/content/experience";
+import { ChapterSplash } from "@/components/comic/ChapterSplash";
 import { Typed } from "@/components/ui/Typed";
 import { useReveal } from "@/components/motion/useReveal";
 
@@ -35,7 +35,7 @@ export default function Experience() {
   return (
     <section className="sec xp-sec" id="experience" aria-labelledby="experience-h" ref={root}>
       <div className="wrap">
-        <SectionHead eyebrow={experienceHead.eyebrow} title={experienceHead.title} id="experience-h" />
+        <ChapterSplash section="experience" />
         <ol className="xp">
           {experience.map((x) => (
             <li className="xp-item rv" key={x.rec}>

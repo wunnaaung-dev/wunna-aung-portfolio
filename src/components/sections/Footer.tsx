@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { footer } from "@/content/contact";
 
 export default function Footer() {
@@ -8,7 +9,7 @@ export default function Footer() {
       </div>
       <div className="wrap foot">
         <div className="foot-sign">
-          <p className="fin">{footer.fin}</p>
+          <Image className="fin" src="/logo-w-transparent.webp" width={82} height={64} alt="" aria-hidden />
           <p className="lbl">{footer.reel}</p>
         </div>
         <div className="foot-credits">

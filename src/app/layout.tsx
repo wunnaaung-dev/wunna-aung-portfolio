@@ -18,7 +18,7 @@ const plexSans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600
 const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Wunna Aung Noir Portfolio",
+  title: "Wunna Aung - Software Engineer Portfolio",
   description:
     "Wunna Aung, software engineer. Case files of business software built in Yangon and Bangkok: AI agent workflows, a coworking PMS, a competition platform and an industrial laundry system.",
   manifest: "/site.webmanifest",

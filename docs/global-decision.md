@@ -42,7 +42,7 @@ From the Peaky Blinders reference still: blue-grey fog, steel, cobblestone, smal
 | `grey` | `#7D8797` | tertiary labels |
 | `paper` | `#D8DCE2` | cold ivory — primary text |
 | `brass` | `#A07855` | muted amber — the warm thread: section labels, "AUNG", em words, résumé button, brass rules |
-| `ember` | `#D9692A` | accent — active nav "On file" tag, active project tab line, active thumbnail, status dots, Experience timeline nodes (glow `rgba(217,105,42,.35)`), map route/pin, wax seal, telegraph-tape STOP marks, case-story part numbers |
+| `ember` | `#D9692A` | accent — active project tab line, active thumbnail, status dots, Experience timeline nodes (glow `rgba(217,105,42,.35)`), map route/pin, wax seal, telegraph-tape STOP marks, case-story part numbers |
 | `wine` | `#A8481C` | deep ember fills carrying ivory text (Placeholder / Paused stamps, First Class Honours badge) |
 
 - **Paper props** (calling card, route map): cold ivory paper gradient `#E9ECF0 → #D8DCE2 → #C3C9D2`
@@ -62,7 +62,7 @@ curtain. Static under `prefers-reduced-motion`. **No fog in other sections.**
 ## 6. Nav
 
 No scroll-progress line under the nav. The nav keeps only its static bottom border; reading position is
-shown by the active nav link ("On file" tag, §11b) and the route map.
+shown by the active nav link (§11b) and the route map.
 
 ## 7. Hero portrait
 
@@ -132,19 +132,12 @@ Inspired by freeagency.ai's small live UI details. Only these two are approved, 
   Colon blinks (`steps(1)`, 2s).
 - **Client-only component** — render `--:--` on the server to avoid hydration mismatch.
 
-### b) "On file" active nav tag
+### b) Active nav link
 
-Replaces the old ember diamond above the active link.
-
-```css
-.links a[aria-current="true"]::before {
-  content: "On file"; top: -7px; /* centred */
-  font: 8px var(--font-mono); letter-spacing: .24em; color: var(--color-ember);
-  /* fades up 4px in .45s each time the active section changes */
-}
-```
-
-In the phone drawer it sits at the right edge of the active row, vertically centred, no animation.
+Active nav link = underline + paper text; no label above it (the old "On file" tag is removed).
+`aria-current="true"` marks the link of the section in view. The underline is the existing
+`.links a::after` rule (1px, `var(--color-brass)`, `scaleX(0 → 1)` in .6s), shared with hover; in the phone
+drawer it is a 40px underline at the row's left edge. Nothing else in the nav changes with the active section.
 
 ### c) Telegraph tape (bottom of the hero)
 
@@ -177,6 +170,24 @@ Nowhere: no hero status pill, no "open to … roles" tape line, no open-to-work 
 Section headers are **eyebrow + h2 + brass rule only**. Removed notes (do not reintroduce):
 Skills, Projects, Experience, Education and Contact `.sec-note` italic lines.
 (About's degree line under its title stays — it is not a side note.)
+
+## 14. Chapter splash titles (theme/comic-lite)
+
+Each section opens with a Director’s Cut chapter card in a paper-bordered splash panel. The title is the
+section’s only h2; nav labels are unchanged. Single source: `src/content/chapters.ts`.
+
+| Section | Eyebrow | Title |
+|---|---|---|
+| About | Chapter I | `git init` |
+| Skills | Chapter II | The Stack |
+| Projects | Chapter III | The Case Files |
+| Experience | Chapter IV | Commit History |
+| Education | Chapter V | The Source Code |
+| Contact | Chapter VI | Open a Ticket |
+
+- `git init` is code: IBM Plex Mono 500, lowercase (never uppercased), one line, letter-spacing −.01em,
+  0.82× the serif title size. Every other title: Roboto Serif Condensed, uppercase.
+- Eyebrow `Chapter N` (IBM Plex Mono, brass, .42em), brass rule fading at both ends; SplitText char entrance.
 
 ---
 

@@ -1,6 +1,4 @@
 export const about = {
-  eyebrow: "§ I · About",
-  title: { before: "The ", em: "Engineer" },
   sub: "where the UI meets the API.",
   degree:
     "B.Sc. (Hons) Computer System Engineering · University of Sunderland, UK · First Class Honours",

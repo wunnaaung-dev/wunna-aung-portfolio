@@ -3,9 +3,24 @@
   position: relative;
   height: 100vh;
   height: 100svh;
+}
+.scene-pin {
+  position: relative; height: 100%; overflow: hidden;
   background: linear-gradient(var(--color-bg), color-mix(in srgb, var(--color-bg) 60%, var(--color-slate)) 55%, var(--color-bg));
 }
-.scene-pin { position: relative; height: 100%; overflow: hidden }
+
+/* motion layer only (reduced motion never gets html.js): a sticky pin on a SCENE_VH-tall track,
+   and About gated over the track's last viewport so it cross-fades in as the city dissolves */
+.js .scene { height: calc(var(--scene-vh) * 1vh) }
+.js .scene-pin { position: sticky; top: 0; height: 100vh; height: 100svh }
+.js .gate {
+  margin-top: -100vh; margin-top: -100svh; position: relative; z-index: 3; background: var(--color-bg);
+  opacity: 0; transition: opacity 1.1s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.js .gate.show { opacity: 1 }
+@media (max-width: 819.98px) {
+  .js .scene { height: calc(var(--scene-vh-phone) * 1vh) }
+}
 .scene-city {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; pointer-events: none;
   height: min(82vh, 62vw + 140px);
@@ -86,22 +101,23 @@
 .js .scene-city .pylon {
   transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0);
 }
-.js .scene-city .bld > *, .js .scene-city .pylon { transition: transform 1.1s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i, 0) * 0.5s) }
-.js .scene-city .pillar > * { transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i, 0) * 0.45s) }
+/* timing for the long pin: towers 1.4s, stagger index/count × 0.8s → the last tower lands at 2.2s */
+.js .scene-city .bld > *, .js .scene-city .pylon { transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i, 0) * 0.8s) }
+.js .scene-city .pillar > * { transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--k, 0) * 0.09s) }
 .js .scene-city .wins, .js .scene-city .mn-cut, .js .scene-city .crane, .js .scene-city .ant, .js .scene-city .air,
-.js .scene-city .cables, .js .scene-city .deck, .js .scene-city .deck-lights { opacity: 0; transition: opacity 1s ease-out 1s }
-.js .scene-city .beam, .js .scene-city .beam-edge { transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(0); transition: transform 1.2s cubic-bezier(0.6, 0, 0.2, 1) }
+.js .scene-city .cables, .js .scene-city .deck, .js .scene-city .deck-lights { opacity: 0; transition: opacity 0.9s ease-out 2.2s }
+.js .scene-city .beam, .js .scene-city .beam-edge { transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(0); transition: transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) }
 .js .scene-city .bts-train { opacity: 0; transition: opacity 0.8s ease-out 0.6s }
 .js .scene-city .road, .js .scene-city .curb, .js .scene-city .lane, .js .scene-city .pools,
-.js .scene-city .lane-w, .js .scene-city .lane-e { opacity: 0; transition: opacity 0.9s ease-out }
+.js .scene-city .lane-w, .js .scene-city .lane-e { opacity: 0; transition: opacity 1s ease-out }
 
 /* stage 1: towers + bridge rise */
 .js .scene.s1 .scene-city .bld > *, .js .scene.s1 .scene-city .pylon { transform: none }
 .js .scene.s1 .scene-city .wins, .js .scene.s1 .scene-city .mn-cut, .js .scene.s1 .scene-city .crane,
 .js .scene.s1 .scene-city .ant, .js .scene.s1 .scene-city .air { opacity: 1 }
-.js .scene.s1 .scene-city .cables { opacity: 1; transition-delay: 1.4s }
+.js .scene.s1 .scene-city .cables { opacity: 1; transition-delay: 2.2s }
 .js .scene.s1 .scene-city .deck { opacity: 0.6 }
-.js .scene.s1 .scene-city .deck-lights { opacity: 1; transition-delay: 1.8s }
+.js .scene.s1 .scene-city .deck-lights { opacity: 1; transition-delay: 2.6s }
 /* stage 2: guideways draw, Skytrains run */
 .js .scene.s2 .scene-city .beam, .js .scene.s2 .scene-city .beam-edge { transform: none }
 .js .scene.s2 .scene-city .bts-train.near { opacity: 1; animation: bts-east 22s linear -6.5s infinite both }
