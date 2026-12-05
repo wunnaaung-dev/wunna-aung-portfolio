@@ -57,11 +57,24 @@ export default function Education() {
             <h3 className="lbl">{certificates.title}</h3>
             <span className="lbl">{String(certificates.rows.length).padStart(2, "0")}</span>
           </div>
+          <div className="cert-cols lbl" aria-hidden="true">
+            <span>Issuer</span>
+            <span>Certificate</span>
+            <span>Verification</span>
+          </div>
           <dl>
             {certificates.rows.map((r) => (
               <div className="row" key={r.issuer}>
                 <dt>{r.issuer}</dt>
                 <dd>{r.detail}</dd>
+                <dd className="cert-v">
+                  <a href={r.verifyUrl} target="_blank" rel="noopener noreferrer" aria-label={r.verifyLabel}>
+                    <span className="cert-v-t">
+                      Verify <span aria-hidden="true">↗</span>
+                    </span>
+                    <span className="cert-v-s">via {r.verifySource}</span>
+                  </a>
+                </dd>
               </div>
             ))}
           </dl>

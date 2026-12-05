@@ -41,11 +41,41 @@ export const credentials: Credential[] = [
   },
 ];
 
-export const certificates = {
+export type Certificate = {
+  issuer: string;
+  detail: string;
+  /** public verification page for the certificate */
+  verifyUrl: string;
+  /** where the certificate is verified, shown as "via …" */
+  verifySource: string;
+  /** accessible name for the verify link */
+  verifyLabel: string;
+};
+
+export const certificates: { title: string; rows: Certificate[] } = {
   title: "Supplementary certificates",
   rows: [
-    { issuer: "Meta", detail: "Front-End Developer · Coursera" },
-    { issuer: "freeCodeCamp", detail: "JavaScript Algorithms and Data Structures" },
-    { issuer: "AWS Academy", detail: "Graduate · Cloud Foundations" },
+    {
+      issuer: "Meta",
+      detail: "Front-End Developer · Coursera",
+      verifyUrl: "https://www.credly.com/badges/a940966b-3dc8-46f3-a356-573eedd0f732/public_url",
+      verifySource: "Credly",
+      verifyLabel: "Verify Meta Front-End Developer certificate on Credly (opens in a new tab)",
+    },
+    {
+      issuer: "freeCodeCamp",
+      detail: "JavaScript Algorithms and Data Structures",
+      verifyUrl:
+        "https://www.freecodecamp.org/certification/fcc7620a0a4-5d23-43ee-ae8d-eb3082e58fa9/javascript-algorithms-and-data-structures",
+      verifySource: "freeCodeCamp",
+      verifyLabel: "Verify freeCodeCamp JavaScript Algorithms and Data Structures certificate on freeCodeCamp (opens in a new tab)",
+    },
+    {
+      issuer: "AWS Academy",
+      detail: "Graduate · Cloud Foundations",
+      verifyUrl: "https://www.credly.com/badges/adc6b6c1-8a68-4b01-bd57-34dd56286335/public_url",
+      verifySource: "Credly",
+      verifyLabel: "Verify AWS Academy Graduate Cloud Foundations certificate on Credly (opens in a new tab)",
+    },
   ],
-} as const;
+};
