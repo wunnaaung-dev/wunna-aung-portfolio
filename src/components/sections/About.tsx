@@ -13,7 +13,7 @@ export default function About() {
   return (
     <section className="sec gate" id="about" aria-labelledby="about-h" ref={root}>
       <div className="wrap">
-        <ChapterSplash head={about} id="about-h" />
+        <ChapterSplash section="about" />
         <div className="ab">
           <div className="ab-head rv">
             <p className="ab-sub">{about.sub}</p>

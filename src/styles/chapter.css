@@ -26,6 +26,11 @@
   margin: 0; font-family: var(--font-display); font-weight: 400; text-transform: uppercase;
   font-size: clamp(40px, 8vw, 104px); line-height: 0.9; letter-spacing: 0.01em; color: var(--color-paper);
 }
+/* code titles ("git init"): mono, lowercase, one line; ~.82× so its weight sits with the serif titles */
+.ch-title.ch-mono {
+  font-family: var(--font-mono); font-weight: 500; text-transform: none; white-space: nowrap;
+  font-size: calc(clamp(40px, 8vw, 104px) * 0.82); letter-spacing: -0.01em;
+}
 .ch-rule {
   display: block; width: min(320px, 60%); height: 1px; transform-origin: center;
   background: linear-gradient(90deg, transparent, var(--color-brass), transparent);

@@ -1,5 +1,3 @@
-export const contactHead = { eyebrow: "§ VI · Contact", title: { before: "Send ", em: "Word", after: "" } };
-
 /** Set to a PDF path in /public (e.g. "/Wunna-Aung-Resume.pdf") to enable the résumé download. */
 export const RESUME_URL = "";
 

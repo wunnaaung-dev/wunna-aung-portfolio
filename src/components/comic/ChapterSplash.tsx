@@ -4,21 +4,14 @@ import { useRef } from "react";
 import { gsap, ScrollTrigger, SplitText, useGSAP, motionOK } from "@/lib/gsap";
 import { Panel } from "./Panel";
 import { PanelGrid } from "./PanelGrid";
-
-type Head = { eyebrow: string; title: { before: string; em: string; after?: string } };
-
-/** "§ III · Projects" + "The Case Files" → { no: "III", title: "The Case Files" }: no new copy. */
-export const chapterOf = (h: Head) => ({
-  no: h.eyebrow.split(" ")[1],
-  title: `${h.title.before}${h.title.em}${h.title.after ?? ""}`,
-});
+import { chapterFor, type Chapter } from "@/content/chapters";
 
 /**
  * Director's Cut chapter title card (theme/directors-cut ChapterCard), framed as a comic splash panel.
  * The title is the section's h2. Smoke, lamp and rule are decorative.
  */
-export function ChapterSplash({ head, id }: { head: Head; id: string }) {
-  const { no, title } = chapterOf(head);
+export function ChapterSplash({ section }: { section: Chapter["id"] }) {
+  const { numeral: no, title, mono } = chapterFor(section);
   const root = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -82,7 +75,7 @@ export function ChapterSplash({ head, id }: { head: Head; id: string }) {
           <span className="ch-lamp" aria-hidden="true" />
           <div className="ch-in">
             <p className="ch-no lbl">Chapter {no}</p>
-            <h2 className="ch-title" id={id}>
+            <h2 className={`ch-title${mono ? " ch-mono" : ""}`} id={`${section}-h`}>
               {title}
             </h2>
             <span className="ch-rule" aria-hidden="true" />

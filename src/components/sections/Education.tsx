@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { credentials, certificates, educationHead } from "@/content/education";
+import { credentials, certificates } from "@/content/education";
 import { ChapterSplash } from "@/components/comic/ChapterSplash";
 import { Typed } from "@/components/ui/Typed";
 import { useReveal } from "@/components/motion/useReveal";
@@ -13,7 +13,7 @@ export default function Education() {
   return (
     <section className="sec" id="education" aria-labelledby="education-h" ref={root}>
       <div className="wrap">
-        <ChapterSplash head={educationHead} id="education-h" />
+        <ChapterSplash section="education" />
         <div className="creds">
           {credentials.map((c) => (
             <article className="cred rv" key={c.no}>

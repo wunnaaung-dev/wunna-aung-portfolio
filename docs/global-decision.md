@@ -171,6 +171,24 @@ Section headers are **eyebrow + h2 + brass rule only**. Removed notes (do not re
 Skills, Projects, Experience, Education and Contact `.sec-note` italic lines.
 (About's degree line under its title stays — it is not a side note.)
 
+## 14. Chapter splash titles (theme/comic-lite)
+
+Each section opens with a Director’s Cut chapter card in a paper-bordered splash panel. The title is the
+section’s only h2; nav labels are unchanged. Single source: `src/content/chapters.ts`.
+
+| Section | Eyebrow | Title |
+|---|---|---|
+| About | Chapter I | `git init` |
+| Skills | Chapter II | The Stack |
+| Projects | Chapter III | The Case Files |
+| Experience | Chapter IV | Commit History |
+| Education | Chapter V | The Source Code |
+| Contact | Chapter VI | Open a Ticket |
+
+- `git init` is code: IBM Plex Mono 500, lowercase (never uppercased), one line, letter-spacing −.01em,
+  0.82× the serif title size. Every other title: Roboto Serif Condensed, uppercase.
+- Eyebrow `Chapter N` (IBM Plex Mono, brass, .42em), brass rule fading at both ends; SplitText char entrance.
+
 ---
 
 ## Section specs

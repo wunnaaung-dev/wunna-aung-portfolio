@@ -1,5 +1,3 @@
-export const educationHead = { eyebrow: "§ V · Education", title: { before: "The ", em: "Credentials", after: "" } };
-
 export const credentials = [
   {
     no: "Credential 01",

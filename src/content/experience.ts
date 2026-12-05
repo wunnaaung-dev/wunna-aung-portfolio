@@ -8,8 +8,6 @@ export type XpRecord = {
   craft?: string[];
 };
 
-export const experienceHead = { eyebrow: "§ IV · Experience", title: { before: "The Track ", em: "Record", after: "" } };
-
 export const experience: XpRecord[] = [
   {
     rec: "Record 01",

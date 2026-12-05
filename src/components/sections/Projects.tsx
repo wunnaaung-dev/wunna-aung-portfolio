@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { cases, projectsHead } from "@/content/projects";
+import { cases } from "@/content/projects";
 import { Panel } from "@/components/comic/Panel";
 import { PanelGrid } from "@/components/comic/PanelGrid";
 import { Caption } from "@/components/comic/Caption";
@@ -150,7 +150,7 @@ export default function Projects() {
   return (
     <section className="sec" id="projects" aria-labelledby="projects-h" ref={root}>
       <div className="wrap">
-        <ChapterSplash head={projectsHead} id="projects-h" />
+        <ChapterSplash section="projects" />
 
         <div className="pj">
           <div className="pj-bar">

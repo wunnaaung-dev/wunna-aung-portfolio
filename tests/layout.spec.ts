@@ -1,7 +1,8 @@
 import { test, expect } from "@playwright/test";
+import { chapters } from "../src/content/chapters";
 
 const widths = [390, 768, 1440];
-const headings = ["The Engineer", "Tools of the Trade", "The Case Files", "The Track Record", "The Credentials", "Send Word"];
+const headings = chapters.map((c) => c.title);
 
 for (const w of widths) {
   test(`no horizontal scroll at ${w}px`, async ({ page }) => {

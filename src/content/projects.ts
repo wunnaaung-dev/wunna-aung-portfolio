@@ -18,8 +18,6 @@ export type CaseFile = {
   shots: Shot[];
 };
 
-export const projectsHead = { eyebrow: "§ III · Projects", title: { before: "The ", em: "Case", after: " Files" } };
-
 export const cases: CaseFile[] = [
   {
     id: "case-01", no: "01", letter: "A", name: "AgentCraft", year: "2026", status: "Demo",
