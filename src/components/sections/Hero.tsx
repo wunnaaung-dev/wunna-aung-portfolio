@@ -1,170 +1,150 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
-import { gsap, useGSAP, motionOK } from "@/lib/gsap";
 import { hero, tape } from "@/content/hero";
-import { Typed } from "@/components/ui/Typed";
+import { sections } from "@/content/nav";
+import { contact, RESUME_URL } from "@/content/contact";
+import { Panel } from "@/components/comic/Panel";
+import { PanelGrid } from "@/components/comic/PanelGrid";
+import { Caption } from "@/components/comic/Caption";
+import { CoverCity, BtsTrack, InkFilter } from "@/components/comic/CoverCity";
+import { useComicReveal } from "@/components/motion/useComicReveal";
 
-const EASE = "power3.out";
+/** Tape line reused as the BTS panel caption (no new copy). */
+const BTS_CAPTION = tape[6];
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const html = document.documentElement;
-      if (!motionOK() || html.classList.contains("hero-instant")) return;
-      const q = gsap.utils.selector(root);
-      const tl = gsap.timeline({ defaults: { ease: EASE } });
-
-      // typewriter lines (dossier, role)
-      const type = (sel: string, t0: number, step: number) => {
-        const tw = q(sel)[0] as HTMLElement | undefined;
-        if (!tw) return;
-        const chars = [...tw.querySelectorAll("i")];
-        chars.forEach((c, k) => tl.call(() => c.classList.add("on"), [], t0 + k * step));
-        tl.call(() => tw.classList.add("done"), [], t0 + chars.length * step);
-      };
-
-      // text-bearing beats: all copy readable by ~1.3s (CLAUDE.md §5)
-      tl.to(q(".curtain"), { opacity: 0, duration: 0.6, ease: "power1.out" }, 0)
-        .to(q(".ltr"), { opacity: 1, y: 0, duration: 0.8, stagger: 0.045 }, 0.15);
-      type("#twDossier", 0.1, 0.012);
-      type("#twRole", 0.4, 0.02);
-      tl.to(q(".rule"), { scaleX: 1, duration: 0.8 }, 0.55)
-        .to(q(".sub1"), { opacity: 1, duration: 0.5 }, 0.5)
-        .to(q(".sub2"), { opacity: 1, duration: 0.5 }, 0.7)
-        .to(q(".hl-line"), { scaleX: 1, duration: 0.5 }, 0.95)
-        .to(q(".billing"), { opacity: 1, duration: 0.4, ease: "power1.out" }, 0.75)
-        .to(q(".billing dt, .billing dd"), { opacity: 1, y: 0, duration: 0.5, stagger: 0.04 }, 0.78)
-        .to(q(".cta"), { opacity: 1, y: 0, duration: 0.6 }, 0.9)
-        // ambient beats keep the prototype's slower timing
-        .to(q(".np-photo"), { opacity: 1, x: 0, duration: 1.8 }, 1.0)
-        .to(q(".np-glow"), { opacity: 1, duration: 1.2, ease: "power1.out" }, 1.6)
-        .to(q(".shaft"), { opacity: 1, duration: 3, ease: "power1.out" }, 1.2)
-        .to(q(".np-plate"), { opacity: 1, duration: 2.6, ease: "power1.out" }, 1.4)
-        .to(q(".tape"), { opacity: 1, y: 0, duration: 1 }, 3.1);
-
-      // first interaction skips ahead (the prototype's hero-fast)
-      const evs = ["wheel", "touchstart", "keydown", "mousedown"] as const;
-      const skip = () => {
-        tl.timeScale(8);
-        off();
-      };
-      const off = () => evs.forEach((ev) => removeEventListener(ev, skip));
-      evs.forEach((ev) => addEventListener(ev, skip, { passive: true, once: true }));
-      const offTimer = window.setTimeout(off, 3200);
-      return () => {
-        off();
-        clearTimeout(offTimer);
-      };
-    },
-    { scope: root },
-  );
-
-  const name = [...hero.first].map((c, i) => ({ c, i })).concat([...hero.last].map((c, i) => ({ c, i: hero.first.length + 1 + i })));
+  const [note, setNote] = useState("");
+  useComicReveal(root, { immediate: true, instantSkip: true });
 
   return (
-    <section className="hero" id="hero" aria-labelledby="name" ref={root}>
-      <div className="wrap hero-grid">
-        <div className="marquee">
-          <p className="lbl credit">
-            <Typed text={hero.dossier} id="twDossier" />
-          </p>
-          <h1 className="name" id="name" aria-label={`${hero.first} ${hero.last}`}>
-            <span className="nl">
-              {name.slice(0, hero.first.length).map(({ c, i }) => (
-                <span className="ltr" aria-hidden="true" key={i}>{c}</span>
-              ))}
-            </span>
-            <span className="nl nl2">
-              {name.slice(hero.first.length).map(({ c, i }) => (
-                <span className="ltr" aria-hidden="true" key={i}>{c}</span>
-              ))}
-            </span>
-          </h1>
-        </div>
+    <section className="hero cx-hero" id="hero" aria-labelledby="name" ref={root}>
+      <InkFilter />
+      <div className="wrap">
+        <PanelGrid className="cover-grid">
+          {/* 1 · cover art */}
+          <Panel as="figure" ground="bg" rain halftone className="cv-art" span={{ col: "1 / 8", row: "1 / span 2" }}>
+            <div className="cp-fill cv-scene" aria-hidden="true">
+              <CoverCity />
+            </div>
+            <div className="cp-fill cv-stage">
+              <Image
+                className="cv-photo"
+                src={hero.portrait.webp}
+                width={hero.portrait.width}
+                height={hero.portrait.height}
+                alt={hero.portrait.alt}
+                sizes="(max-width: 820px) 92vw, 560px"
+                preload
+              />
+            </div>
+            <Caption>{hero.dossier}</Caption>
+            <figcaption className="lbl cv-plate">{hero.plate}</figcaption>
+          </Panel>
 
-        <div className="hero-copy">
-          <p className="role">
-            <span>
-              <Typed text={hero.role} id="twRole" />
-            </span>
-            <span className="rule" aria-hidden="true" />
-          </p>
-          <p className="logline">
-            <span className="sub sub1">
+          {/* 2 · title */}
+          <Panel className="cv-title" span={{ col: "8 / 13", row: "1" }}>
+            <h1 className="name" id="name" aria-label={`${hero.first} ${hero.last}`}>
+              <span className="nl" aria-hidden="true">{hero.first}</span>
+              <span className="nl nl2" aria-hidden="true">{hero.last}</span>
+            </h1>
+            <p className="role">
+              <span>{hero.role}</span>
+              <span className="rule" aria-hidden="true" />
+            </p>
+            <p className="logline">
               {hero.logline.before}
-              <span className="hl">
-                {hero.logline.highlight}
-                <span className="hl-line" aria-hidden="true" />
+              <span className="hl">{hero.logline.highlight}</span>
+              {hero.logline.after} {hero.logline.second}
+            </p>
+            <dl className="billing">
+              {hero.billing.map((b) => (
+                <div key={b.label}>
+                  <dt className="lbl">{b.label}</dt>
+                  <dd>{b.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="cv-actions">
+              <a className="cta" href={hero.cta.href}>
+                {hero.cta.label}
+                <i aria-hidden="true">→</i>
+              </a>
+              <a
+                className="cv-resume"
+                href={RESUME_URL || "#contact"}
+                {...(RESUME_URL ? { download: "Wunna-Aung-Resume.pdf", target: "_blank", rel: "noopener" } : {})}
+                onClick={(e) => {
+                  if (RESUME_URL) return;
+                  e.preventDefault();
+                  setNote(contact.resume.missing);
+                }}
+              >
+                {contact.resume.label}
+              </a>
+            </div>
+            <p className="lbl cv-note" role="status">
+              {note}
+            </p>
+          </Panel>
+
+          {/* 3 · BTS */}
+          <Panel ground="bg" rain className="cv-bts" span={{ col: "8 / 11", row: "2" }}>
+            <div className="cp-fill" aria-hidden="true">
+              <svg className="bts-mini" viewBox="300 110 760 240" preserveAspectRatio="xMidYMid slice" focusable="false">
+                <BtsTrack y={262} />
+              </svg>
+            </div>
+            <p className="sfx" aria-hidden="true">Klak—klak</p>
+            <Caption>{BTS_CAPTION}</Caption>
+          </Panel>
+
+          {/* 4 · contents */}
+          <Panel ground="paper" halftone className="cv-contents" span={{ col: "11 / 13", row: "2" }}>
+            <nav aria-label="Contents">
+              <p className="lbl cv-ct">Contents</p>
+              <ol>
+                {sections
+                  .filter((s) => s.id !== "hero")
+                  .map((s, k) => (
+                    <li key={s.id}>
+                      <a href={`#${s.id}`}>
+                        <span className="n" aria-hidden="true">{k + 1}</span>
+                        {s.label}
+                      </a>
+                    </li>
+                  ))}
+              </ol>
+            </nav>
+          </Panel>
+
+          {/* 5 · wire */}
+          <Panel ground="bg" className="cv-wire" span={{ col: "1 / 13", row: "3" }}>
+            <div className="tape" role="marquee" aria-label={`Wire: ${tape.join(". ")}.`}>
+              <span className="tp-tag lbl" aria-hidden="true">
+                <i />
+                Wire
               </span>
-              {hero.logline.after}
-            </span>{" "}
-            <span className="sub sub2">{hero.logline.second}</span>
-          </p>
-          <dl className="billing">
-            {hero.billing.map((b) => (
-              <div key={b.label}>
-                <dt className="lbl">{b.label}</dt>
-                <dd>{b.value}</dd>
+              <div className="tp-win" aria-hidden="true">
+                <div className="tp-track">
+                  {[0, 1].map((run) => (
+                    <div className="tp-run" key={run}>
+                      {tape.map((line) => (
+                        <span key={line} style={{ display: "contents" }}>
+                          <span className="tp-item">{line}</span>
+                          <b className="tp-stop">Stop</b>
+                        </span>
+                      ))}
+                    </div>
+                  ))}
+                </div>
               </div>
-            ))}
-          </dl>
-          <a className="cta" href={hero.cta.href}>
-            {hero.cta.label}
-            <i aria-hidden="true">→</i>
-          </a>
-        </div>
-
-        <figure className="noir">
-          <div className="np-stage">
-            <Image
-              className="np-photo"
-              src={hero.portrait.webp}
-              width={hero.portrait.width}
-              height={hero.portrait.height}
-              alt={hero.portrait.alt}
-              sizes="(max-width: 860px) 420px, 460px"
-              preload
-            />
-            <div className="np-glow" aria-hidden="true" />
-            <div className="np-grain" aria-hidden="true" />
-          </div>
-          <figcaption>
-            <span className="lbl np-plate">{hero.plate}</span>
-          </figcaption>
-        </figure>
+            </div>
+          </Panel>
+        </PanelGrid>
       </div>
-
-      <div className="fog" aria-hidden="true">
-        <span className="shaft" />
-        <i />
-        <i />
-        <i />
-      </div>
-      <div className="tape" role="marquee" aria-label={`Wire: ${tape.join(". ")}.`}>
-        <span className="tp-tag lbl" aria-hidden="true">
-          <i />
-          Wire
-        </span>
-        <div className="tp-win" aria-hidden="true">
-          <div className="tp-track">
-            {[0, 1].map((run) => (
-              <div className="tp-run" key={run}>
-                {tape.map((line) => (
-                  <span key={line} style={{ display: "contents" }}>
-                    <span className="tp-item">{line}</span>
-                    <b className="tp-stop">Stop</b>
-                  </span>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-      <div className="curtain" aria-hidden="true" />
     </section>
   );
 }

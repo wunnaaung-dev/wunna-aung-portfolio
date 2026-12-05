@@ -26,9 +26,14 @@ export default function Nav() {
       <div className="wrap nav-in">
         <a className="brand" href="#top" aria-label="Wunna Aung, back to top">
           <span className="mark" aria-hidden="true">W</span>
-          <b>Wunna Aung</b>
+          <b>
+            Wunna <span className="au">Aung</span>
+          </b>
         </a>
-        <NavClock />
+        <div className="issue">
+          <span>Nº 1999</span>
+          <NavClock />
+        </div>
         <nav className={`links${open ? " open" : ""}`} id="links" aria-label="Sections" onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
           {sections.map(({ id, label }) => (
             <a key={id} href={`#${id}`} aria-current={active === id ? "true" : undefined}>
