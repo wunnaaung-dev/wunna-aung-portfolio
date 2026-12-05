@@ -72,7 +72,6 @@ export default function Education() {
                     <span className="cert-v-t">
                       Verify <span aria-hidden="true">↗</span>
                     </span>
-                    <span className="cert-v-s">via {r.verifySource}</span>
                   </a>
                 </dd>
               </div>
