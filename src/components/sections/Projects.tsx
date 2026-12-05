@@ -2,12 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { cases } from "@/content/projects";
+import { cases, LIVE } from "@/content/projects";
 import { Panel } from "@/components/comic/Panel";
 import { PanelGrid } from "@/components/comic/PanelGrid";
 import { Caption } from "@/components/comic/Caption";
 import { ChapterSplash } from "@/components/comic/ChapterSplash";
-import { Stamp } from "@/components/comic/Stamp";
 import { useComicReveal } from "@/components/motion/useComicReveal";
 import { scrollToEl } from "@/components/motion/SmoothScroll";
 import { prefersReduced } from "@/lib/gsap";
@@ -217,6 +216,11 @@ export default function Projects() {
             <header className="pj-title">
               <span className="lbl cf">Case File No. {c.no}</span>
               <h3>{c.name}</h3>
+              <span className={`lbl pj-status${c.status === LIVE ? " live" : ""}`}>
+                <i aria-hidden="true" />
+                <span className="sr-only">Status: </span>
+                {c.status}
+              </span>
             </header>
 
             <PanelGrid className="pj-grid">
@@ -240,6 +244,12 @@ export default function Projects() {
                     <li key={x}>{x}</li>
                   ))}
                 </ul>
+                {c.result && <p className="res">{c.result}</p>}
+                {c.link && (
+                  <a className="visit" href={c.link} target="_blank" rel="noopener">
+                    Visit the live site ↗
+                  </a>
+                )}
                 <div className="g">
                   <div
                     className="g-main"
@@ -283,23 +293,16 @@ export default function Projects() {
                 </div>
               </Panel>
 
-              {/* 3 · the result */}
+              {/* 3 · tech stack: the case's tags only */}
               <Panel as="section" ground="paper" halftone className="pj-p3" span={{ col: "1 / 6", row: "2" }} aria-labelledby={`${c.id}-p3`}>
                 <Caption as="h4" id={`${c.id}-p3`}>
-                  <b>3</b> · The result
+                  <b>3</b> · Tech stack
                 </Caption>
-                <Stamp size="lg">{c.status}</Stamp>
-                {c.result && <p className="res">{c.result}</p>}
-                <ul className="craft" aria-label="Tech stack">
+                <ul className="craft">
                   {c.craft.map((x) => (
                     <li key={x}>{x}</li>
                   ))}
                 </ul>
-                {c.link && (
-                  <a className="visit" href={c.link} target="_blank" rel="noopener">
-                    Visit the live site ↗
-                  </a>
-                )}
               </Panel>
             </PanelGrid>
 

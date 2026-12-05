@@ -136,11 +136,18 @@
 .g-thumb { border: 2px solid var(--line) }
 .g-thumb[aria-pressed="true"] { border-color: var(--color-ember) }
 
-.pj-p3 { align-items: flex-start }
-.pj-p3 .stamp { margin: 12px 0 8px 6px }
-.pj-p3 .res { font: 500 clamp(20px, 1.7vw, 24px)/1.35 var(--font-head); color: var(--color-bg) }
+/* status beside the case title: ember dot unless the case is live (in production) */
+.pj-status { display: inline-flex; align-items: center; gap: 8px; color: var(--color-grey2); white-space: nowrap }
+.pj-status i { width: 7px; height: 7px; border-radius: 50%; background: var(--color-ember) }
+.pj-status.live i { background: var(--color-paper) }
+
+/* 2 · the outcome closes "What I did" */
+.pj-p2 > .res { font: 500 clamp(19px, 1.6vw, 22px)/1.4 var(--font-head); font-style: italic; color: var(--color-paper) }
+.pj-p2 .visit { color: var(--color-brass); font: 500 12px var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase }
+
+/* 3 · tech stack: tags only, centred in the leftover height when the row is taller */
+.pj-p3 .craft { gap: 10px; margin-block: auto; align-content: flex-start }
 .pj-p3 .craft li { color: var(--color-bg); border: 2px solid var(--color-bg); background: var(--color-paper) }
-.pj-p3 .visit { color: var(--color-wine); font: 500 12px var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase }
 
 .pj-step { display: flex; justify-content: space-between; gap: 16px; padding-top: 18px; border-top: 3px solid var(--color-paper) }
 .pj-step button { all: unset; cursor: pointer; display: grid; gap: 4px; padding: 6px 0; min-height: 44px }

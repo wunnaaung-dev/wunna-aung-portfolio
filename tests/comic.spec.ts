@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { chapters } from "../src/content/chapters";
 
-const parts = ["1 · The problem", "2 · What I did", "3 · The result"];
+const parts = ["1 · The problem", "2 · What I did", "3 · Tech stack"];
 
 test("every case file is exactly three panels in reading order", async ({ page }) => {
   await page.goto("/#projects");
@@ -14,17 +14,21 @@ test("every case file is exactly three panels in reading order", async ({ page }
     await expect(panel.locator(".cgrid > .cp")).toHaveCount(3);
     const heads = await panel.getByRole("heading", { level: 4 }).allInnerTexts();
     expect(heads.map((h) => h.replace(/\s+/g, " ").trim().toLowerCase())).toEqual(parts.map((p) => p.toLowerCase()));
-    await expect(panel.locator(".pj-p3 .stamp")).toBeVisible();
+    // panel 3 is the tags and nothing else; status sits in the case header
+    const p3 = panel.locator(".pj-p3");
+    await expect(p3.locator(":scope > *")).toHaveCount(2);
+    await expect(p3.locator(".craft li").first()).toBeVisible();
+    await expect(panel.locator(".pj-title .pj-status")).toBeVisible();
   }
 });
 
-test("Ai PMS result panel carries its result line and status stamp", async ({ page }) => {
+test("Ai PMS keeps its status in the header and its result in panel 2", async ({ page }) => {
   await page.goto("/#case-02");
   await expect(page.getByRole("tab", { name: /Ai PMS/ })).toHaveAttribute("aria-selected", "true");
-  const p3 = page.locator(".pj-p3");
-  await p3.scrollIntoViewIfNeeded();
-  await expect(p3.locator(".stamp")).toHaveText("In production");
-  await expect(p3).toContainText("In production, and people use it.");
+  await expect(page.locator(".pj-title .pj-status")).toHaveText("Status: In production");
+  await expect(page.locator(".pj-title .pj-status")).toHaveClass(/live/);
+  await expect(page.locator(".pj-p2 > .res")).toHaveText("In production, and people use it.");
+  await expect(page.locator(".pj-p3")).not.toContainText("In production");
 });
 
 test("cover keeps its plate caption, contents and wire", async ({ page }) => {

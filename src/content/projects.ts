@@ -18,6 +18,9 @@ export type CaseFile = {
   shots: Shot[];
 };
 
+/** the only status that means the case is live; every other status (Demo, Partner build, Paused) is not shipped */
+export const LIVE = "In production";
+
 export const cases: CaseFile[] = [
   {
     id: "case-01", no: "01", letter: "A", name: "AgentCraft", year: "2026", status: "Demo",
