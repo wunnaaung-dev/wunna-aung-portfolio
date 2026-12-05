@@ -1,0 +1,41 @@
+/* ---------- chapter splash: Director's Cut title card in a comic splash panel ----------
+   .ch-* rules are copied unchanged from theme/directors-cut (src/styles/chapter.css). */
+
+/* the splash page: one full-width panel, no gutter ground of its own */
+.cgrid-splash { padding: 0; background: none; margin-bottom: clamp(36px, 5vw, 64px) }
+.cp.cp-splash {
+  height: clamp(260px, 32vw, 420px); padding: 0; isolation: isolate;
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 55%, color-mix(in srgb, var(--color-slate) 55%, transparent), transparent 70%),
+    var(--color-deep);
+}
+.cp-splash > .ch-splash {
+  position: absolute; inset: 0; z-index: 0; isolation: isolate;
+  display: grid; place-items: center; text-align: center;
+}
+
+.ch-smoke { position: absolute; inset: -10% -5%; width: 110%; height: 120%; z-index: -1; pointer-events: none }
+.ch-smoke ellipse { fill: color-mix(in srgb, var(--color-grey2) 22%, transparent) }
+.ch-lamp {
+  position: absolute; z-index: -1; left: 50%; top: 4%; width: 520px; height: 300px; translate: -50% 0; pointer-events: none;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-ember) 22%, transparent), transparent);
+}
+.ch-in { display: grid; justify-items: center; gap: 14px; padding: 48px clamp(16px, 3vw, 40px) }
+.ch-no { margin: 0; color: var(--color-brass); letter-spacing: 0.42em }
+.ch-title {
+  margin: 0; font-family: var(--font-display); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(40px, 8vw, 104px); line-height: 0.9; letter-spacing: 0.01em; color: var(--color-paper);
+}
+.ch-rule {
+  display: block; width: min(320px, 60%); height: 1px; transform-origin: center;
+  background: linear-gradient(90deg, transparent, var(--color-brass), transparent);
+}
+
+@media (max-width: 819.98px) {
+  .cp.cp-splash { height: clamp(200px, 56vw, 300px) }
+  .ch-in { padding-block: 24px }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ch-smoke ellipse { fill: color-mix(in srgb, var(--color-grey2) 14%, transparent) }
+}

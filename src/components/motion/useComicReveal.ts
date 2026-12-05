@@ -19,7 +19,7 @@ export function useComicReveal(scope: RefObject<HTMLElement | null>, { immediate
     () => {
       const root = scope.current;
       if (!root || !motionOK()) return;
-      const panels = gsap.utils.toArray<HTMLElement>(".cgrid > .cp", root);
+      const panels = gsap.utils.toArray<HTMLElement>(".cgrid:not(.cgrid-splash) > .cp", root);
       const done = (p: HTMLElement) => () => p.style.setProperty("clip-path", "none");
 
       const play = (batch: Element[]) => {
@@ -43,7 +43,7 @@ export function useComicReveal(scope: RefObject<HTMLElement | null>, { immediate
           // a repeat visit in the same session skips the cover entrance (the prototype's hero-instant)
           if (instantSkip && document.documentElement.classList.contains("hero-instant")) {
             panels.forEach((p) => done(p)());
-            gsap.set(root.querySelectorAll(".cgrid > .cp .cap"), { opacity: 1, y: 0 });
+            gsap.set(root.querySelectorAll(".cgrid:not(.cgrid-splash) > .cp .cap"), { opacity: 1, y: 0 });
             return;
           }
           play(panels);

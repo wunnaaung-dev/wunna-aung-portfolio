@@ -85,6 +85,6 @@
 
 /* entrance start states: motion + JS only (reduced motion never gets html.js) */
 @media (prefers-reduced-motion: no-preference) {
-  .js .cgrid > .cp { clip-path: inset(0 100% 0 0) }
-  .js .cgrid > .cp .cap { opacity: 0; transform: translateY(-6px) }
+  .js .cgrid:not(.cgrid-splash) > .cp { clip-path: inset(0 100% 0 0) }
+  .js .cgrid:not(.cgrid-splash) > .cp .cap { opacity: 0; transform: translateY(-6px) }
 }
