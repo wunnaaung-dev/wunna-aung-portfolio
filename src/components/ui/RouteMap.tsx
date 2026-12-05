@@ -13,6 +13,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
 export default function RouteMap() {
   const [open, setOpen] = useState(false);
   const [k, setK] = useState(0);
+  // phones: the chip waits until the hero has scrolled out, so it never sits on the cover text
+  const [away, setAway] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const paper = useRef<HTMLDivElement>(null);
   const route = useRef<SVGPathElement>(null);
@@ -88,6 +90,14 @@ export default function RouteMap() {
   }, []);
 
   useEffect(() => {
+    const hero = document.getElementById("hero");
+    if (!hero) return;
+    const io = new IntersectionObserver(([e]) => setAway(!e.isIntersecting), { threshold: 0 });
+    io.observe(hero);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
     if (!open) return;
     const key = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     const click = (e: MouseEvent) => !root.current?.contains(e.target as Node) && setOpen(false);
@@ -105,7 +115,7 @@ export default function RouteMap() {
   };
 
   return (
-    <div className={`pmap${open ? " open" : ""}`} ref={root}>
+    <div className={`pmap${open ? " open" : ""}${away ? " pmap--away" : ""}`} ref={root}>
       <button type="button" className="pm-fold" aria-label="Open the route map" aria-expanded={open} aria-controls="pmPaper" onClick={(e) => { e.stopPropagation(); setOpen(true); }}>
         <svg viewBox="0 0 48 60" aria-hidden="true">
           <path className="pf-paper" d="M2 4L24 2L46 5L45 57L23 58L3 56Z" />

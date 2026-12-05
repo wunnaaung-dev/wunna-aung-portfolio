@@ -53,6 +53,7 @@ export default function SmoothScroll() {
 export function scrollToEl(el: Element | null, opts: { immediate?: boolean } = {}) {
   if (!el) return;
   const lenis = (window as unknown as { __lenis?: Lenis }).__lenis;
-  if (lenis) lenis.scrollTo(el as HTMLElement, { offset: -84, immediate: opts.immediate });
+  // Lenis already honours html { scroll-padding-top: 84px }; an extra offset would land 168px low
+  if (lenis) lenis.scrollTo(el as HTMLElement, { immediate: opts.immediate });
   else el.scrollIntoView({ behavior: prefersReduced() || opts.immediate ? "auto" : "smooth" });
 }

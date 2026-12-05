@@ -103,4 +103,19 @@
   .pm-paper { top: auto; bottom: 0; width: 170px; transform: perspective(700px) rotateX(-70deg); transform-origin: bottom left }
   .pmap.open .pm-paper { transform: none }
 }
-@media (prefers-reduced-motion: reduce) { .pm-fold { animation: none !important } }
+/* phones: a 44×56 chip at bottom-right, shown only once the hero has scrolled out */
+@media (max-width: 819.98px) {
+  .pmap {
+    left: auto; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: 170px;
+    transition: opacity 0.3s var(--ease), visibility 0s;
+  }
+  .pmap:not(.pmap--away):not(.open) { opacity: 0; visibility: hidden; transition: opacity 0.3s var(--ease), visibility 0s 0.3s }
+  .pm-fold { width: 44px; height: 56px; margin-left: auto; padding: 5px 2px 4px; gap: 3px; align-content: center; transform: none }
+  .pm-fold:hover, .pm-fold:focus-visible { transform: none }
+  .pm-fold svg { width: 26px }
+  .pm-fold-t b { display: none }
+  .pm-fold-t i { font-size: 8px; letter-spacing: 0 }
+  .pm-paper { left: auto; right: 0; transform-origin: bottom right }
+  .js .pm-fold, .js.hero-instant .pm-fold { animation: none }
+}
+@media (prefers-reduced-motion: reduce) { .pm-fold { animation: none !important } .pmap { transition: none !important } }

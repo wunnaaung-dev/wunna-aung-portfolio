@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { chapters } from "../src/content/chapters";
 
-const widths = [390, 768, 1440];
+const widths = [360, 390, 414, 768, 1440];
 const headings = chapters.map((c) => c.title);
 
 for (const w of widths) {
