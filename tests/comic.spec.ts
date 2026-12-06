@@ -10,7 +10,7 @@ test("every case file is exactly three panels in reading order", async ({ page }
   const n = await tabs.count();
   expect(n).toBe(cases.length);
   // tabs: number + title only
-  await expect(tabs.first()).toHaveAttribute("aria-label", "Case 01, AgentCraft");
+  await expect(tabs.first()).toHaveAttribute("aria-label", "Case 01, Sati");
   for (const t of await tabs.all()) await expect(t.locator(":scope > span")).toHaveCount(2);
   for (let k = 0; k < n; k++) {
     await tabs.nth(k).click();
@@ -30,11 +30,11 @@ test("every case file is exactly three panels in reading order", async ({ page }
 });
 
 test("Ai PMS keeps its result in panel 2", async ({ page }) => {
-  await page.goto("/#case-02");
+  await page.goto("/#case-03");
   await expect(page.getByRole("tab", { name: /Ai PMS/ })).toHaveAttribute("aria-selected", "true");
   await expect(page.locator(".pj-p2 > .res")).toHaveText("In production, and people use it.");
   await expect(page.locator(".pj-p3")).not.toContainText("In production");
-  await expect(page.locator(".pj-title")).toHaveText(/^Case File No. 02s*Ai PMS$/i);
+  await expect(page.locator(".pj-title")).toHaveText(/^Case File No. 03s*Ai PMS$/i);
 });
 
 test("cover keeps its plate caption, contents and wire", async ({ page }) => {

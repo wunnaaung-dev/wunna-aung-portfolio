@@ -128,7 +128,7 @@ export default function Projects() {
     else step(dx < 0 ? 1 : -1, false);
   };
 
-  /* deep links: #case-01 … #case-05 */
+  /* deep links: #case-01 … #case-06 */
   useEffect(() => {
     const fromHash = () => {
       const k = cases.findIndex((x) => x.id === location.hash.slice(1));
@@ -236,8 +236,14 @@ export default function Projects() {
                 </ul>
                 {c.result && <p className="res">{c.result}</p>}
                 {c.link && (
-                  <a className="visit" href={c.link} target="_blank" rel="noopener">
-                    Visit the live site ↗
+                  <a
+                    className="cta visit"
+                    href={c.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit the live site of ${c.name} (opens in a new tab)`}
+                  >
+                    Visit the live site <i aria-hidden="true">↗</i>
                   </a>
                 )}
                 <div className="g">

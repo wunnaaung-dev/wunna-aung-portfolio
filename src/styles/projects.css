@@ -133,7 +133,8 @@
 
 /* 2 · the outcome closes "What I did" */
 .pj-p2 > .res { font: 500 clamp(19px, 1.6vw, 22px)/1.4 var(--font-head); font-style: italic; color: var(--color-paper) }
-.pj-p2 .visit { color: var(--color-brass); font: 500 12px var(--font-mono); letter-spacing: 0.2em; text-transform: uppercase }
+/* live-site button: the comic .cta, sized to its label inside the flex column */
+.pj-p2 .visit { align-self: flex-start }
 
 /* 3 · tech stack: tags only, centred in the leftover height when the row is taller */
 .pj-p3 .craft { gap: 10px; margin-block: auto; align-content: flex-start }
